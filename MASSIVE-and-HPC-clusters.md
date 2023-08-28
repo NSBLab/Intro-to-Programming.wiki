@@ -15,7 +15,7 @@ The [Strudel web client](https://beta.cloud.cvl.org.au/login) (currently in beta
 
 1. Go to https://beta.cloud.cvl.org.au/login 
 
-![](https://github.com/BMHLab/MATLAB-connectome-intro/wiki/images/Picture1.png)
+![MASSIVE1](images/Picture1.png)
 
 2. Select CVL and click Login
 3. Sign in via AAF and use your regular Monash credentials
