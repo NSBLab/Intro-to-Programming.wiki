@@ -1,1 +1,1 @@
-Welcome to the MATLAB-connectome-intro wiki!
+Welcome to the Intro-to-Programming wiki!
