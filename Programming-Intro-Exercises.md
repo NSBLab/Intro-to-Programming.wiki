@@ -2,7 +2,7 @@
 
 These exercises are intended to recap some of the topics covered in the previous sections (e.g. importing data, plotting data, simple statistics). These exercises are not specific to any particular language - you should attempt these in your choice of language. 
 
-The data required for the exercises are available in the repo [here](https://github.com/BMHLab/MATLAB-connectome-intro). Solutions are provided in MATLAB (`exercises.mlx` [here](https://github.com/BMHLab/MATLAB-connectome-intro)), and other languages coming soon. 
+The data required for the exercises are available in the repo [here](https://github.com/BMHLab/MATLAB-connectome-intro). Solutions are provided in MATLAB (`exercises.mlx` [here](https://github.com/BMHLab/Intro-to-Programming)), and other languages coming soon. 
 
 ## Importing and Manipulating Data
 - Import the data from `2-subjects.csv` as an array, matrix or equivalent
