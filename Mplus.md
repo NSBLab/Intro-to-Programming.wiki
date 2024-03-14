@@ -21,15 +21,15 @@ Firstly, I would like to note that there are alternative software packages that 
 
 You can run analyses such as confirmatory factor analyses, correlations, and regressions.
 
-Let’s run through a Confirmatory Factor Analysis example. For example, maybe you have 10 items measuring depression, and they converge on a single factor (a unidimensional model of depression). You have also taken participant age, participant sex, family of origin socioeconomic status, and current socioeconomic status. Let’s assume you have just finished cleaning your data (i.e. imputed missing data when appropriate, etc). Let’s have a look at how this .csv datafile should then be structured for subsequent _Mplus_ analyses:
+Let’s run through a Confirmatory Factor Analysis example. For example, maybe you have 10 items measuring depression, and they converge on a single factor (a unidimensional model of depression). You have also taken participant age, participant sex, family of origin socioeconomic status, and current socioeconomic status. Let’s assume you have just finished cleaning your data (i.e. imputed missing data when appropriate, etc). Let’s have a look at how this .csv datafile should then be structured for subsequent _Mplus_ analyses: 
 
-![](https://github.com/BMHLab/MATLAB-connectome-intro/wiki/images/image1.png)
+[[https://github.com/BMHLab/Intro-to-Programming/wiki/images/image3.png]] 
 
 Notice how the dataset has every single cell filled, and there are no column headers in this file (i.e., mone of the columns head with column titles). **This is intentional. _Mplus_** does not like empty cells (cells with NaN values), and it does not like it if your datafile contains cells that contain text (including for column names). I have filled all empty cells here with -999 – and will tell _Mplus_ later that -999 represents missingness. I will also specify column names later on in the .inp file – the file that will execute the analyses using this .csv file as input.
 
 Let’s now make the accompanying .inp file (i.e. `touch mplus_demo.inp` from terminal). Open up the file and start writing. Follow the example structure below.
 
-![](https://github.com/BMHLab/MATLAB-connectome-intro/wiki/images/image2.png)
+[[https://github.com/BMHLab/Intro-to-Programming/wiki/images/image2.png]] 
 
 Lines cannot exceed 90 characters (you can break up extensive sections of writing in the same section by just hitting enter and finishing the section with a semicolon)
 
@@ -68,7 +68,7 @@ The code is explained pretty well below each of the examples in the users guide 
 
 There are also a few forums on the statmodel website you can review in case you are having a particular problem with your model. Just type your problem into Google and see what comes up; for example, I had a problem with Bootstrap Convergence, and found the following forum helpful;
 
-![](https://github.com/BMHLab/MATLAB-connectome-intro/wiki/images/image3.png)
+[[https://github.com/BMHLab/Intro-to-Programming/wiki/images/image1.png]] 
 
 Pages like this may also be useful to you if you get stuck on some of the language in Mplus: [https://www.statmodel.com/language.html](https://www.statmodel.com/language.html)
 
