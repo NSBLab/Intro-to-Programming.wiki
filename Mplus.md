@@ -42,7 +42,7 @@ The names of each of the columns are specified using NAMES ARE in your .inp file
 In this demo, we will not include the demographic variables in the analysis. We have told _Mplus_ to only use the variables between depr1 and depr10 in NAMES ARE by invoking USEVARIABLES ARE.
 
 - We have told _Mplus_ that missingness is represented by -999.
-- We have told _Mplus _we want to use a maximum likelihood estimator.
+- We have told _Mplus_ we want to use a maximum likelihood estimator.
 - We have created a factor by specifying that the factor depr_f is created “by” all of the depression variables.
 
 Once you have the .csv file and the .inp file ready, you can load Mplus in terminal by typing `module load mplus`.
