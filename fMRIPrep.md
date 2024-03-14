@@ -5,6 +5,8 @@ You can activate it on _MASSIVE_ by calling `module load fmriprep`
 
 An example of how to set out your script if you have pre-Freesurfered data and multiecho bold: 
 
+[[https://github.com/BMHLab/Intro-to-Programming/wiki/images/fmriprep.png]] 
+
 Hypothetically, all you really need is [BIDSified](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/magnetic-resonance-imaging-data.html) data for fMRIPrep to work*.
 
 You will need some BOLD data, and ideally some T1 data to register the bold data to. It is intended that fMRIPrep read your directory structure and the kinds of data you have available, and then change the processing steps to suit your particular circumstances. For example, perhaps you have Phase Difference and Magnitude Images in your fieldmap directories in one dataset, and Pepolar fieldmaps in another; the fMRIPrep process will adapt accordingly - and you will receive a boilerplate after the preprocessing which steps through what exactly fMRIPrep has done. 
