@@ -25,4 +25,9 @@
 - 4.0 Specialist Tools
   - 4.1 [[Mplus]]
   - 4.2 [[Julia]]
-  
+ - 5.0 Putting it all together
+  - 5.1 [[NSB Pipeline for T1]]
+  - 5.2 [[NSB Pipeline for fMRI]]
+  - 5.3 [[Precision Phenotyping Guide]]
+ 
+ 
