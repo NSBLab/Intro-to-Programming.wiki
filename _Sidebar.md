@@ -21,7 +21,7 @@
 	- 3.5 [[fMRIPrep]]
 	- 3.6 [[QSIPrep]]
 	- 3.7 [[MICApipe]]
-        - 3.9 [[HCP Pipeline]]
+        - 3.8 [[HCP Pipeline]]
 - 4.0 Quality control
         - 4.1 [[MRIQC]]
         - 4.2 [[Common Artefacts]]
