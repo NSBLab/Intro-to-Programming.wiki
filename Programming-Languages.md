@@ -58,9 +58,9 @@ _We suggest becoming proficient in the same language as your direct supervisor (
    <td>
 <ol>
 
-<li>Using Python on MASSIVE
+Option 1 - [Using Python on MASSIVE](https://github.com/BMHLab/Intro-to-Programming/wiki/Getting-Set-Up)
 
-<li>Option 2 - Download Python on your device
+Option 2 - Download Python on your device
 
 <li>1st  step - Download the language <a href="https://www.python.org/downloads/">here</a> 
 
@@ -163,6 +163,10 @@ Or this more comprehensive course on <a href="https://pyforneuro.com">python for
 <li>It covers basics from variables and loops, to data manipulation and statistics.
 
 <li>It might be good to check it out to fill in the gaps in your knowledge
+</li>
+</ul>
+For a more in depth course, you can do a [Machine Learning in Python course](https://www.fun-mooc.fr/en/courses/machine-learning-python-scikit-learn/) (~20-30h)
+<li> this can be claimed as PD hours for PhD students!!!
 </li>
 </ul>
 </li>
