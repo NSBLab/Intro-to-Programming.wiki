@@ -143,6 +143,7 @@ for subjectID in `cat subject_list.txt`; do recon-all $subjectID -all; done
 * Highlighting text will copy it automatically
 * Middle button of mouse will paste
     * Otherwise use Edit – COPY/PASTE if you don’t have a middle button
+    * Or Ctrl + Shift + C to copy and Ctrl + Shift + V to paste
 * Ctrl + C will cancel any code you’re currently running
 * Ctrl + A will move to the start of the line
 * Tab key = Auto-complete (e.g., if I want to open a directory titled ‘FreeSurfer’, typing cd Free then pressing tab will fill in cd FreeSurfer - VERY useful)
