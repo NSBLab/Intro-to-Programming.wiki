@@ -39,11 +39,22 @@ e.g., module load fix
 
 * [FSLeyes](https://open.win.ox.ac.uk/pages/fsl/fsleyes/fsleyes/userdoc/) is a visualisation software for FSL that can also be used for other neuroimaging data
 
-* Like all visualisation tools on MASSIVE, this will require the addition of 'vlgrun' at the start of your commands
+* Like all visualisation tools on MASSIVE, this will require the addition of 'vglrun' at the start of your commands
 
 * FSLeyes is required when inspecting FEAT/MELODIC ICA components for FSL-FIX
 
 
 ## [HCP pipelines](https://github.com/Washington-University/HCPpipelines)
 
-* A commonly used series of neuroimaging pipelines built around FSL and wb_command
+* A commonly used series of neuroimaging pipelines built around FreeSurfer, FSL and wb_command
+
+* Designed for HCP-like data, good for processing multi-band images
+
+* Steps are explained [here](https://pubmed.ncbi.nlm.nih.gov/23668970/)
+
+### BIDS App
+
+The original HCP Pipeline does not take BIDS as an input, but there is a [BIDS App wrapper](https://github.com/bids-apps/HCPPipelines) to use the HCP Pipeline with data in the BIDS format
+
+* TODO - Docker container on MASSIVE
+
