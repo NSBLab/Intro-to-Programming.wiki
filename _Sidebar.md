@@ -21,11 +21,12 @@
 	- 3.5 [[fMRIPrep]]
 	- 3.6 [[QSIPrep]]
 	- 3.7 [[MICApipe]]
+	- 3.8 [[HCP Pipeline]]
 - 4.0 Quality control
-        - 4.1 [[MRIQC]]
-        - 4.2 [[Common Artefacts]]
-        - 4.3 [[T1w]]
-        - 4.4 [[rs-fMRI]]
+	- 4.1 [[MRIQC]]
+	- 4.2 [[Common Artefacts]]
+	- 4.3 [[T1w]]
+	- 4.4 [[rs-fMRI]]
 - 5.0 Specialist Tools
 	- 5.1 [[Mplus]]
 	- 5.2 [[Julia]]
