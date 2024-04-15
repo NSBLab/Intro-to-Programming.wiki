@@ -26,8 +26,7 @@
         - 4.1 [[MRIQC]]
         - 4.2 [[Common Artefacts]]
         - 4.3 [[T1w]]
-        - 4.4 [[Diffusion]]
-        - 4.5 [[rs-fMRI]]
+        - 4.4 [[rs-fMRI]]
 - 5.0 Specialist Tools
 	- 5.1 [[Mplus]]
 	- 5.2 [[Julia]]
