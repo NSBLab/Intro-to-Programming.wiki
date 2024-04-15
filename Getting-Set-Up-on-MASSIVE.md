@@ -41,10 +41,5 @@ M3 offers static Python builds which can be used to create a virtual environment
 
 The difference between a virtual environment and a conda install is that conda will manage your packages and environments, and allows you to use languages other than Python. You may find virtual environments offer everything you need, or prefer conda for its additional features.
 
-## Python on your own computer
-- Download the base Python language [here](https://www.python.org/downloads/)
-Any version should be fine, but we recommend at least 3.7+ for most neuroimaging packages
-- Choose and download your IDE:
-PyCharm - freely available [here](https://www.jetbrains.com/pycharm/download/#section=windows)
-Spyder - you can access through Anaconda, freely available [here](https://www.anaconda.com/products/distribution)
+
 
