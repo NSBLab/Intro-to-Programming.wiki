@@ -1,83 +1,47 @@
-# Frequently Used Commands
-## Basic
-
-$pwd
-
-
-
-* Will print the current working directory (e.g., the folder you currently have open in your terminal)
-
-$cd
+* You should be familiar with the bash syntax discussed in Andy's Brain Book (see [[Linux-and-bash-scripting]]).
+* One more important thing to add to that content is the use of wildcards. We suggest [this tutorial](https://ryanstutorials.net/linuxtutorial/wildcards.php).
+* A nice cheat-sheet with reminders of simple commands can be found [here](https://github.com/RehanSaeed/Bash-Cheat-Sheet)
+* For some more complex scripting commands, see reminders [here](https://devhints.io/bash).
 
 
+## Using `export` to define variables
+Many pipelines (e.g. AFNI) require you to manually set up some information (e.g. where subject data is located or where files are installed) before they can be run. This is done by defining variables which can be easily accessed by sub-processes. Have a look at [this tutorial](https://www.tutorialspoint.com/bash-export-variable) for how `export` works. 
 
-* Will change the current directory to a new directory 
-    * cd ~ will take you to your home directory
-    * cd ../ will take you to the previous directory (e.g., moving from ~/kg98/Shared to ~/kg98
 
-$ls
+## `source` vs `./`
+Whilst using bash, you will commonly see two alternatives for running commands: `> source myscript` and `> ./myscript`. The difference is:
+> * When you execute the script you are opening a new shell, type the commands in the new shell, copy the output back to your current shell, then close the new shell. Any changes to environment will take effect only in the new shell and will be lost once the new shell is closed. 
+> * When you source the script you are typing the commands in your current shell. Any changes to the environment will take effect and stay in your current shell. 
+>
+> -- [Lesmana at superuser.com](https://superuser.com/questions/176783/what-is-the-difference-between-executing-a-bash-script-vs-sourcing-it/176788#176788:~:text=The%20differences%20are%3A,stay%20in%20your%20current%20shell.)
 
 
 
-* Will return a list of all files and directories inside your current directory
-    * ls –al [more files than $ls, due to showing invisible files]
-    * ls –alrt [sorting by modify time]
-* Can also show certain files with specific names
-    * ls *.nii
-        * Will show all files ending in .nii (NIFTI file extension)
-    * ls sub*.nii.gz
-        * Will show all files ending in .nii.gz AND beginning with sub
-    * Try experimenting with the wildcard characters * and ? to generate lists of filenames
-* $ls *.nii > list.txt
-    * Adding ‘> list.txt’ will save your ls outputs to a text file named list.txt (or whatever you want to save it as
-    * Very useful to generate a list of subject IDs from directory names or NIFTI files, etc
-
-$mkdir [dirname]
 
 
 
-* Create new directory titled ‘dirname’
-
-$rmdir [dirname]
-
-
-
-* Remove an EMPTY directory
-
-$cp [source] [target]
-
-
-
-* Copies files
-* e.g., to copy a file called sub1_T1_a.nii and create a copied file called duplicate.nii:
-    * cp sub1_T1_a.nii duplicate.nii
-* Can also copy and paste files into a different directory than the current working directory
-    * cp /path/to/first/dir/sub1_T1_a.nii /path/to/second/dir/duplicate.nii
-* For directories, use “-r or –R” [copy directories recursively]
-
-$mv [source] [target]
+## Assorted tips and tricks
+* Highlighting text will copy it automatically
+* Middle button of mouse will paste
+    * Otherwise use Edit – COPY/PASTE if you don’t have a middle button
+    * Or Ctrl + Shift + C to copy and Ctrl + Shift + V to paste
+* Ctrl + C will cancel any code you’re currently running
+* Ctrl + A will move to the start of the line, Ctrl + E to the end
+* Tab key = Auto-complete (e.g., if I want to open a directory titled ‘FreeSurfer’, typing cd Free then pressing tab will fill in cd FreeSurfer - VERY useful)
+    * If there are multiple possible options, press the Tab key twice to see all the options
+* Arrow up/down key to check previous commands (also very useful)
+* Including an ampersand (&) at the end of your command will cause that command to run in the background. Otherwise, your terminal will display the entire process as it runs and wait until the command is finished before letting you run another command. However, not including an & doesn't mean you can't open a second terminal while your command runs tethered in the first terminal. 
 
 
+## Tips and tricks for MASSIVE
+* For loops run everything SERIALLY
+	* This means you need to wait for the first value in the loop to finish running before the next value will run.
+	* Basically, everything runs one at a time, which can be slow in some bigger datasets. 
+	* To run everything in PARALLEL, consider using a job array in SLURM.
+* Useful management command that will return the file storage quotas on kg98 or the disk usage amounts of your current directory
+	* $user_info
+	* $du –csh
 
-* Move OR rename files and directories
-* mv sub1_T1.nii test.nii
-    * Will rename sub1_T1.nii to test.nii
-* mv /path/to/first/dir/sub1_T1.nii /path/to/second/dir/sub1_T1.nii
-    * Will move sub1_T1.nii from /first/dir to /second/dir
-
-$rm [filename]
-
-
-
-* Remove file or directory
-* Be VERY careful
-
-Useful management command that will return the file storage quotas on kg98 or the disk usage amounts of your current directory
-
-
-
-* $user_info
-* $du –csh
 
 ## Advanced
 
@@ -103,7 +67,7 @@ mkdir ${DirName}2
 
 * Will create two directories, one titled "test" and another titled "test2"
 * Curly brackets or quotes can be used when calling variable names to help separate the variable name from the rest of the string
-* This is why mkdir ${DirName}2 would create a directory titled test2, while mkdir $DirName2 would not (as the second instance would unsuccessfully try to find a variable called "DirName2" that does not exist
+* This is why mkdir ${DirName}2 would create a directory titled test2, while mkdir $DirName2 would not (as the second instance would unsuccessfully try to find a variable called "DirName2" that does not exist)
 
 ### For Loops
 #### General Use
@@ -132,21 +96,6 @@ for subjectID in `cat subject_list.txt`; do recon-all $subjectID -all; done
 
 * will run each subject through FreeSurfer's recon-all processing pipeline. 
 
-#### Note: These for loops run everything SERIALLY
-* This means you need to wait for the first value in the loop to finish running before the next value will run.
-* Basically, everything runs one at a time, which can be slow in some bigger datasets. 
-* To run everything in PARALLEL, consider using a job array in SLURM.
 
 
 # Some other useful keys and shortcuts you’ll use often (in a terminal):
-
-* Highlighting text will copy it automatically
-* Middle button of mouse will paste
-    * Otherwise use Edit – COPY/PASTE if you don’t have a middle button
-    * Or Ctrl + Shift + C to copy and Ctrl + Shift + V to paste
-* Ctrl + C will cancel any code you’re currently running
-* Ctrl + A will move to the start of the line
-* Tab key = Auto-complete (e.g., if I want to open a directory titled ‘FreeSurfer’, typing cd Free then pressing tab will fill in cd FreeSurfer - VERY useful)
-    * If there are multiple possible options, press the Tab key twice to see all the options
-* Arrow up/down key to check previous commands (also very useful)
-* Including an ampersand (&) at the end of your command will cause that command to run in the background. Otherwise, your terminal will display the entire process as it runs and wait until the command is finished before letting you run another command. However, not including an & doesn't mean you can't open a second terminal while your command runs tethered in the first terminal. 
