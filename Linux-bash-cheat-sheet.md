@@ -27,10 +27,10 @@ Whilst using bash, you will commonly see two alternatives for running commands: 
     * Or Ctrl + Shift + C to copy and Ctrl + Shift + V to paste
 * Ctrl + C will cancel any code you’re currently running
 * Ctrl + A will move to the start of the line, Ctrl + E to the end
-* Tab key = Auto-complete (e.g., if I want to open a directory titled ‘FreeSurfer’, typing cd Free then pressing tab will fill in cd FreeSurfer - VERY useful)
+* Tab key = Auto-complete (e.g., if I want to open a directory titled ‘FreeSurfer’, typing `cd Free` then pressing tab will fill in `cd FreeSurfer` - VERY useful)
     * If there are multiple possible options, press the Tab key twice to see all the options
 * Arrow up/down key to check previous commands (also very useful)
-* Including an ampersand (&) at the end of your command will cause that command to run in the background. Otherwise, your terminal will display the entire process as it runs and wait until the command is finished before letting you run another command. However, not including an & doesn't mean you can't open a second terminal while your command runs tethered in the first terminal. 
+* Including an ampersand (`&`) at the end of your command will cause that command to run in the background. Otherwise, your terminal will display the entire process as it runs and wait until the command is finished before letting you run another command. However, not including an & doesn't mean you can't open a second terminal while your command runs tethered in the first terminal. 
 
 
 ## Tips and tricks for MASSIVE
@@ -39,5 +39,5 @@ Whilst using bash, you will commonly see two alternatives for running commands: 
 	* Basically, everything runs one at a time, which can be slow in some bigger datasets. 
 	* To run everything in PARALLEL, consider using a job array in SLURM.
 * Useful management command that will return the file storage quotas on kg98 or the disk usage amounts of your current directory
-	* $user_info
-	* $du –csh
+	* `> user_info`
+	* `> du –csh`
