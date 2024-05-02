@@ -4,6 +4,19 @@ Your MASSIVE desktop uses an operating system called Linux, which is a Unix-like
 
 This means you’ll want to open what is known as a [terminal](https://askubuntu.com/questions/38162/what-is-a-terminal-and-how-do-i-open-and-use-it), where you can run text based commands to open and move files or even run different software programs. Bash is a language used in Linux to write these text based commands.
 
+## Opening a Terminal
+Once you open a desktop session on MASSIVE, you can open a terminal in a few different ways: 
+
+1. In the application taskbar, you should see a little black square icon. Click this to open a terminal session:
+
+![](images/terminal-bar.png)
+
+2. Right-click anywhere on the desktop and click 'Open a Terminal':
+
+![](images/terminal-click.png)
+
+3. If you open the file manager (the "cabinet" icon on the application taskbar), you can open a terminal throught the Right-click menu or through the File menu.
+
 When running software on MASSIVE specifically, you’ll often need to load specific modules before you get started in the terminal you’re currently running.
 
 ## The Basics
@@ -30,4 +43,26 @@ Because of the way MASSIVE is arranged, there are a few things you will have to 
 - Then follow the instructions using `ls`, `cp`, `mv`, `rm`
 - Alternatively, you can use the text editor in MASSIVE by going to Applications > Full List of Apps > gedit
 
-#### Lesson 4 // TODO need to give instructions re. FSL as this cannot be downloaded
+
+#### Modules on MASSIVE
+As MASSIVE is a shared system, the permissions you have for installing software are limited. Therefore, you can cannot install software. Instead, some software packages come pre-installed. Theses are called modules. In order to use activate these modules, use `module load [module_name]` to activate them. You can see the modules you have already loaded using `module list` and you can remove modules using `module unload [module_name]` or `module purge` (all modules). 
+
+
+#### Lesson 4 
+- You don't need to install or setup FSL
+- Instead, open a terminal session and run the following and look at the output: 
+```
+module list
+module load fsl
+module list
+```
+- Replace `cat .bashrc` with `cat ~/.bashrc`
+- You can skip the parts referring to `tcsh` (an alternative bash shell)
+
+#### Lesson 7
+- You can't install any applications on MASSIVE. We suggest using the text editor in Applications > Accessories > Text Editor:
+
+![](images/text-editor.png)
+
+
+
