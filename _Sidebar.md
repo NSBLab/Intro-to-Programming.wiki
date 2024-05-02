@@ -7,6 +7,7 @@
 	- 2.1 [[Python]]
 		- 2.1.1 [[Getting Set Up on MASSIVE]]
 		- 2.1.2 [[Applications of Python in Neuroimaging]]
+		- 2.1.3 [[Nilearn]]
 	- 2.2 [[MATLAB]]
 	- 2.3 [[R and RStudio]]
 	- 2.4 [[Programming Intro Exercises]]
