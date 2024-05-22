@@ -1,6 +1,6 @@
 # NSB Pipeline for T1
 1. MRIQC
-	- Run MRIQC at the individual level - quantifies the amount of distortion in a T1 according to a variety of metrics
+	- Run MRIQC at the individual level - quantifies various measures of SNR in a T1 according
 	- Run MRIQC at the group level - identify outliers across these metrics
 	- Run Alex Holmes’ MRIQC PCA - identify the participants who are outliers across the metrics altogether
 	- Inspect the outlier data, remove if necessary
