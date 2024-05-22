@@ -1,6 +1,6 @@
 # NSB Pipeline for fMRI
 1. fMRIPrep your data
-	- Include fieldmaps where possible
+	- Include fieldmaps or reverse phase-encoded images where possible
 2. Melodic (FSL)
 	- BBR is ideal
    	- Ensure many of the preprocessing steps that would have already been done by fMRIPrep is not run again by Melodic
