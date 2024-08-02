@@ -31,7 +31,6 @@
 	- 4.4 [[rs-fMRI]]
 - 5.0 Specialist Tools
 	- 5.1 [[Mplus]]
-	- 5.2 [[Julia]]
  - 6.0 Putting it all together
 	- 6.1 [[NSB Pipeline for T1]]
 	- 6.2 [[NSB Pipeline for fMRI]]
