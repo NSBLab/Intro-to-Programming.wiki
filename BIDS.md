@@ -1,5 +1,3 @@
-# BIDS Documentation
-
 BIDS is the Brain Imaging Data Structure. It is a way of organising your directory/data structure according to set principles.
 
 Why does BIDS matter? If your data are _not_ in BIDS format
