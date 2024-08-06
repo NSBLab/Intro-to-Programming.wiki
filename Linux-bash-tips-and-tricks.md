@@ -9,7 +9,7 @@ Many pipelines (e.g. AFNI) require you to manually set up some information (e.g.
 
 
 ## `source` vs `./`
-Whilst using bash, you will commonly see two alternatives for running commands: `> source myscript` and `> ./myscript`. The difference is:
+Whilst using bash, you will commonly see two alternatives for running commands: `> ./myscript` ('executing') and `> source myscript` ('sourcing'). The difference is:
 > * When you execute the script you are opening a new shell, type the commands in the new shell, copy the output back to your current shell, then close the new shell. Any changes to environment will take effect only in the new shell and will be lost once the new shell is closed. 
 > * When you source the script you are typing the commands in your current shell. Any changes to the environment will take effect and stay in your current shell. 
 >
@@ -34,7 +34,7 @@ Whilst using bash, you will commonly see two alternatives for running commands: 
 
 
 ## Tips and tricks for MASSIVE
-* For loops run everything SERIALLY
+* `for` loops run everything SERIALLY
 	* This means you need to wait for the first value in the loop to finish running before the next value will run.
 	* Basically, everything runs one at a time, which can be slow in some bigger datasets. 
 	* To run everything in PARALLEL, consider using a job array in SLURM.
