@@ -30,4 +30,5 @@
  - 6.0 Putting it all together
 	- 6.1 [[NSB Pipeline for T1]]
 	- 6.2 [[NSB Pipeline for fMRI]]
-	- 6.3 [[Precision Phenotyping Guide]]
+	- 6.3 [[NSB Pipeline for dMRI]]
+	- 6.4 [[Precision Phenotyping Guide]]
