@@ -40,7 +40,7 @@ Obtain Euler’s number for all subjects using the mris_euler_number command wit
              *Step 5:*
 Inspect the surface overlays for each subject flagged in either Step 3 or Step 4. Most of these scans will likely be removed from analyses; however, you might find that there have been false positives in these earlier steps and these scans can remain.
 
-*Step 6:*
+** Step 6:
 Produce a brief pdf containing a handful of slices for each subject’s MRI scan. This can be obtained either within MRIQC’s subject level output (the html file for each subject) or can be obtained by viewing and extracting the surface overlays from FreeSurfer to assess segmentation quality specifically. Inspect these surface overlays for each subject to determine if there are any additional scans that need to be removed based on visual inspection. This is done to address any false negatives and identify low-quality scans that were not successfully identified during Step 3 and Step 4.
 
 n.b. This pipeline is still being developed and adjusted. Step 6 in particular is quite time consuming and is being reviewed to find a more efficient approach (Steps 1-5 are good though). 
