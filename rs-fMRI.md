@@ -76,54 +76,7 @@ Sometimes, due to the acquisition parameters of functional MRI scans, certain pa
 
 As a side note,  It is not obvious that low-signal == poor signal, but it is seems reasonable to assume that the signal from these areas may contain more noise, and as such, it may be best to exclude these regions. There are a few different  ways to quantify which ROIS to exclude. 
 
-One way is to calculate each region’s mean BOLD signal across the all scans. Sort these values from largest to smallest, and identify the ‘elbow’ of this distribution using the pairwise differences. This method is outline in [Brown et al. 2019](https://www.sciencedirect.com/science/article/pii/S0896627319307433?via%3Dihub) (see supplement). Here is some example R  code to implement this method:
-
-```
-#Identify low signal ROIS
-
-all_timeseries <- list.files(path = "/path/to/timeseries/files", 
-                            pattern = "*.txt", 
-                            recursive = TRUE,
-                            full.names = T)
-
-#compute mean ROI intensity acoess all scans (one value per ROI) 
-means <-   rowMeans(read.table(all_timeseries[1]))
-for (s in 2:length(all_timeseries)) {
-  temp <-   rowMeans(read.table(all_timeseries[s]))
-  means <- cbind(means, temp)
-}
-roi_means <- as.data.frame(rowMeans(means))
-roi_means[,2] <- c(1:dim(roi_means)[1])    #add a index to track the original ordering
-#sort 
-roi_means <- roi_means[order(roi_means$`rowMeans(means)`, decreasing = T),]
-
-#calculate pairwise difference (pwd)
-pwd <- data.frame(matrix(ncol = 1, nrow = dim(roi_means)[1]-1)) 
-x <- 1 
-y <- 2
-for (i in 1:dim(roi_means)[1]) {
-  pwd[i,] <- roi_means[x,1] - roi_means[y,1]
-  x <- x + 1
-  y <- y + 1
-}
-
-largest_pwd <- which.max(abs(na.omit(unlist(pwd))))
-elbow <- roi_means[largest_pwd, 2]
-
-##Visalise elbow
-png(filename = paste0('low_singal_ROIs.png'))
-boxplot(roi_means[1]) 
-abline(h=roi_means[largest_pwd, 1], col="red", lty=2, lwd =2) 
-dev.off()
-
-#if you have ROI labels (e.g. atlas_labels.csv, this will output the list of ROIs which can be excluded
-index <- as.integer(row.names(which(roi_means[1]<roi_means[largest_pwd, 1], arr.ind = T)))
-atlas <- read.table("atlas_labels.csv", sep = ",")
-roi <- as.character(atlas$V2[index])
-low_signal_rois <- cbind(roi, index)
-write.table(low_signal_rois, 'low_singal_ROIs.txt',
-            col.names = F, quote = F, row.names = F)
-```
+One way is to calculate each region’s mean BOLD signal across the all scans. Sort these values from largest to smallest, and identify the ‘elbow’ of this distribution using the pairwise differences. This method is outline in [Brown et al. 2019](https://www.sciencedirect.com/science/article/pii/S0896627319307433?via%3Dihub) (see supplement). [Here](https://github.com/BMHLab/fMRI_qc/blob/main/check_ROI_coverage.R) is some example R code to implement this method:
 
 Here is an example out put from the code above, where the red line signifies the largest drop in signal, and the regions below this line may be exclude:
 
@@ -133,7 +86,7 @@ Based on the plot above, here is a visualisation of the ROIs that were excluded,
 
 ![Screenshot 2024-04-15 144031](https://github.com/BMHLab/Intro-to-Programming/assets/89367888/5c73f164-bf06-4337-9d89-c1994bed66e2)
 
-Another method is explained [here](https://github.com/NSBLab/individualised_parc_psychosis/blob/main/utils_lib/calc_ROI_exc.m). This is very similar to the Brwn et. al method. We also find the 'elbow; of the distribution and use it as the cut-off point, but this is done separatelly for every subject, instead of across all the scans.
+Code for a similar method in MatLab can be found [here](https://github.com/NSBLab/individualised_parc_psychosis/blob/main/utils_lib/calc_ROI_exc.m). This is very similar to the Brown et. al method. We also find the 'elbow' of the distribution and use it as the cut-off point, but this is done separatelly for every subject, instead of across all the scans.
 
 ## Examine derivatives such as functional connectivity matrices 
 
