@@ -10,4 +10,5 @@
 
 The original HCP Pipeline does not take BIDS as an input, but there is a [BIDS App wrapper](https://github.com/bids-apps/HCPPipelines) to use the HCP Pipeline with data in the BIDS format
 
-* TODO - Docker container on MASSIVE
+We have a Singularity container for the BIDS App on MASSIVE at `/projects/kg98/Priscila/honours/script/bids-hcppipelines--4.3.0-3.sing`. This runs the HCP Pipline up to ICA-FIX.
+A smaple script used to run the Singularity on the cluster can be foun at `/projects/kg98/Priscila/honours/script/sbatch_hcp.sh`
