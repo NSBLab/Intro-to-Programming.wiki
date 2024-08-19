@@ -25,25 +25,23 @@ These can be inconsistent, subjective, and time consuming
 
 This approach was developed by the lab and involves MRIQC and manual corrections
 
-             Step 1:
+             *Step 1:*
 Obtain IQMs from MRIQC.
 
-             Step 2:
+             *Step 2:*
 Standardise all IQMs via z-scores and perform a Principal Component Analysis (PCA) on these values. Record the lowest number of components that explains at least 80% of the variance in your original data (e.g. the first n components).
 
-             Step 3:
+             *Step 3:*
 Obtain z-scores for each resulting principal component (that explains 80% of the original variance) and identify outliers using a threshold of +/- 4 SDs from the mean from each component.
 
-             Step 4:
+             *Step 4:*
 Obtain Euler’s number for all subjects using the mris_euler_number command within FreeSurfer. This measures the topology of the cortical surface within FreeSurfer using the formula 2 -2n, where n is the number of surface defects. This corresponds well to image quality and lower (more negative) values suggest worse quality. Identify subjects that are -4 SDs away from the mean. This should be estimated on raw Freesurfer surfaces that have not been manually corrected.
 
-             Step 5:
+             *Step 5:*
 Inspect the surface overlays for each subject flagged in either Step 3 or Step 4. Most of these scans will likely be removed from analyses; however, you might find that there have been false positives in these earlier steps and these scans can remain.
 
-             Step 6:
+             *Step 6:*
 Produce a brief pdf containing a handful of slices for each subject’s MRI scan. This can be obtained either within MRIQC’s subject level output (the html file for each subject) or can be obtained by viewing and extracting the surface overlays from FreeSurfer to assess segmentation quality specifically. Inspect these surface overlays for each subject to determine if there are any additional scans that need to be removed based on visual inspection. This is done to address any false negatives and identify low-quality scans that were not successfully identified during Step 3 and Step 4.
 
 n.b. This pipeline is still being developed and adjusted. Step 6 in particular is quite time consuming and is being reviewed to find a more efficient approach (Steps 1-5 are good though). 
 
-
-TODO -> ADD IMAGES FROM EVERNOTE
