@@ -92,46 +92,7 @@ Code for a similar method in MatLab can be found [here](https://github.com/NSBLa
 
 In addition to examining scan quality, before and after preprocessing it is also good to visualize the final derivatives on which you will be running your analyses. For instance, if you are doing whole-brain atlas-based connectivity analysis, you should plot the connectivity matrices for each scan, before and after denoising.  
 
-Once you have extracted your timeseries, you can read them into your analysis software of choice for further analysis. As we mentioned at the start of this section, functional connectivity matrices (FC matrices; sometimes known as functional connectomes) are often calculated from time series for further analysis.  FC matrices can also be good indicators of scan quality. Here is some example R code to generate FC matrices both as a .png  image to examine, as well as a .txt table for analysis:
-
-```
-library(pheatmap)
-library(RColorBrewer)
-
-#read in timeseries
-ts_list <- list.files(path = "/path/to/timeseries/", 
-                        pattern = "*.txt", 
-                        recursive = TRUE,
-                        full.names = T)
-
-#read in list of subject ids (optional)
-subjid <- read.table('subject_ids.txt')
-
-breaksList = seq(-1, 1, by = 0.1) #set upper and lower limits of plot
-
-color = colorRampPalette(rev(RColorBrewer::brewer.pal(n = 11, name = "RdBu")))(length(breaksList)) # Defines the vector of colors for the legend (it has to be of the same lenght of breaksList)
-
-#for each subject, read in timeseires, compute correlatiom matrix, write out correlation matrix, and a .png plot of connectivity. 
-for (s in 1:length(ts_list)) {
-
-ts <- as.matrix(read.table(ts_list[[s]], header = F))
-conmat <- cor(t(ts)) 
-write.table(round(conmat,3), 
-paste0(subjid[s],"_conmat.txt"), 
-               row.names = F, 
-               col.names = F,
-               quote = F)
-  
- png(filename = paste0(subjid[s],"_conmat.png"))
- print(pheatmap::pheatmap(conmat, treeheight_row = 0, treeheight_col = 0,
-                      main = subjid[s], 
-                      cluster_rows=FALSE, 
-                      cluster_cols=FALSE, 
-                      breaks = breaksList, 
-                        color = color))
-dev.off()
-}
-```
+Once you have extracted your timeseries, you can read them into your analysis software of choice for further analysis. As we mentioned at the start of this section, functional connectivity matrices (FC matrices; sometimes known as functional connectomes) are often calculated from time series (by calculating the self-correlation) for further analysis. FC matrices can also be good indicators of scan quality.
 
 For example, here is the functional connectivity matrix of a scan before and after GSR has been applied:
 
@@ -160,72 +121,7 @@ It can also be useful to look at an average functional connectivity matrix,  acr
 A very useful set of metrics for assessing fMRI data quality are known as QC-FC metrics. These metrics look at the correlations between measures of quality (such as mean Frame-wise Displacement) and functional connectivity. Ideally,  there should be a low correlation between mean Frame-wise Displacement (a proxy for head motion) and functional connectivity values. For a more detailed discussion on QC-FC metrics, see [Parkes et al (2019) ](https://pubmed.ncbi.nlm.nih.gov/29278773/)and [Cric et al (2018)](https://www.nature.com/articles/s41596-018-0065-y?WT.feed_name=subjects_magnetic-resonance-imaging) - the Ciric paper come with some code you can use as well, although, I provide similar R code below. 
 
 FD-FC Correlation
-First, we can assess the correlation between each subjects connectivity value (Pearson's r) and mean FD, at each edge. Here is some code which reads in a vector of mean FD values, and each subjects connectivity matrix, and calculates this FD-FC correlation, and outputs a .png file. 
-
-```
-#read mean fd
-mean_fd <- read.table('meanFD.txt') # read in meanFD (one value per subject)
-
-#read all FC mats into 3D array
-FC_mats <- list.files(path = "path/to/fc/mats", 
-                          pattern = "*.txt", 
-                          recursive = TRUE,
-                          full.names = T)
-
-parc <- length(read.table(FC_mats[1]) #number of parcels in the brain atlas used to extract timeseires (i.e. number of rows/cols in FC matric) 
-
-#Setup empty 3D array (x- and y-axis = regions, z-axis= subjects)
-all_FCmats <- array(numeric(),dim = c(parc,parc, length(FC_mats))
-        
-for (s in 1:length(FC_mats)){
-    all_FCmats[ , , s] <-  as.matrix(read.table(FC_mats[s]))
-}
-
-#compute correlation between meanFD and connectivity at each edge. 
-
-C <- array(numeric(),c(parc,parc))
-for (e in 1:parc) { 
-  for (i in 1:parc) {
-    C[e, i] <- cor(all_FCmat[e, i, ], mean_fd)
-  }
-}
-C[is.na(C)] <- 0
-
-#save FD-FC matrix
-write.table(round(C,3), 'FD_FC_matrix.txt', 
-            row.names = F, 
-            col.names = F,
-            quote = F)
-
-#print FD-FC matrix png
-
-library(RColorBrewer)
-breaks = seq(-1,1, 0.1)
-colours = colorRampPalette(c("navy", "white", "firebrick3"))(20)
-png(filename = 'FD_FC_mat.png')
-library(pheatmap)
-pheatmap(C, cluster_rows=FALSE, cluster_cols=FALSE,
-                   main = "FC-FD", breaks = breaks,
-                   color = colours)
-dev.off()
-```
-
-The above code will create an FD-FC matrix for evaluation. Here are some example of FD-FC matrices using data from different stages of denoising:
-
-![Screenshot 2024-04-15 145029](https://github.com/BMHLab/Intro-to-Programming/assets/89367888/2c6b4f0f-aaa8-4e86-ae01-70cd0556a0af)
-
-In the above matrices, each element represents the strength of correlation between connectivity values at the edge, and each subjects mean FD. Accordingly, red colours mean that the higher the FC values, the higher the mean FD, and blue values mean the opposite. Ideally, we want to reduce correlations between FC and mean FD, in either direction. As you can see from the plots above, the correlations generally get weaker with each denoising step - although, the final step which in this case was Global Signal Regression, may be inducing some negative correlations. A more objective way to compare the above plots would be to visualise the distribution of values (only using the upper triangles of the matrices, as they are symmetric), for example, using box plots: 
-
-```
-library(ggplot2)
-fd_fc <- as.data.frame(c(C[upper.tri(C)]))
-
-ggplot(data = fd_fc, aes(x="", y=`c(C[upper.tri(C)])`)) + 
-  geom_boxplot() +
-  ylab('FC-FD correlation') +
-  ylim(-1,1) +
-  ggtitle("FC-FD distribution")
-```
+First, we can assess the correlation between each subjects connectivity value (Pearson's r) and mean FD, at each edge. [Here](https://github.com/BMHLab/fMRI_qc/blob/main/FD_FC_corr.R) is some R code which reads in a vector of mean FD values, and each subjects connectivity matrix, and calculates this FD-FC correlation, and outputs a .png file. 
 
 ![Screenshot 2024-04-15 145040](https://github.com/BMHLab/Intro-to-Programming/assets/89367888/a4a45070-cff4-44a0-a9d1-12c5624f3bba)
 
