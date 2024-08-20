@@ -6,7 +6,7 @@
 	- Inspect the outlier data, remove if necessary
 2. FreeSurfer recon
 	- Run `recon-all`
-3. FreeSurfer Euler function
+3. FreeSurfer Euler function (a script for it can be found at `/projects/freesurfer_holmesQC/step1_autoQC/Step1c.euler.sh`)
 	- Run the Freesurfer euler function to identify participants with an excessive number of holes in their reconstructed surface mesh. This is used to identify participants where Freesurfer reconstruction is poor.
 	- Identify outliers in euler number
 	- Inspect outliers and remove data if necessary
