@@ -29,6 +29,7 @@ There are a few resources you can use to help label these components. Here are t
 **Signs that something is a signal:**
 
 * Big clusters of activity, a lot of the times they will be located in the DMN or in the visual cortex, but in general, true signal usually comes in clusters.
+
 ![Screenshot 2024-09-13 144842](https://github.com/user-attachments/assets/db99a253-b206-46a4-8940-6c7b5b8ad93a)
 ![Screenshot 2024-09-13 144429](https://github.com/user-attachments/assets/3080a799-8bf3-4ec6-ad4b-a8bfc1651c97)
 ![Screenshot 2024-09-13 144718](https://github.com/user-attachments/assets/3513c482-915f-4f3a-9e43-df22a14b5f45)
@@ -40,8 +41,34 @@ There are a few resources you can use to help label these components. Here are t
 
 * Low power scpectra that looks something like this:
 ![Screenshot 2024-09-13 144454](https://github.com/user-attachments/assets/c1b4b74f-99e5-4340-b59f-6451796b871a)
-
-The following power-spectra is another example from a signal component, but it's not as clear:
 ![Screenshot 2024-09-13 145441](https://github.com/user-attachments/assets/1795819d-4c6a-45c6-a1f8-9ea333864077)
 
-**Signs that something is a noise:**
+**Signs that something is noise:**
+
+* Ring-like activity around the head
+![Screenshot 2024-09-13 150036](https://github.com/user-attachments/assets/6c2e1c83-72fb-4fde-9219-c590eb74f96d)
+![Screenshot 2024-09-13 150058](https://github.com/user-attachments/assets/3aa01d88-cd3a-42ed-a305-a093221cd9dd)
+![Screenshot 2024-09-13 151204](https://github.com/user-attachments/assets/cb86dc53-a880-47dc-8162-a209282551c4)
+
+* Unclustered activity
+![Screenshot 2024-09-13 150205](https://github.com/user-attachments/assets/33f8206a-f273-44d8-ad47-b2218a472114)
+![Screenshot 2024-09-13 150313](https://github.com/user-attachments/assets/19e2dbc8-07fb-48e2-9b85-9295f79a6476)
+
+* Activity in a nice straight line
+![Screenshot 2024-09-13 150233](https://github.com/user-attachments/assets/cc5c079b-ad52-4259-ab74-f496c39b5e68)
+![Screenshot 2024-09-13 150617](https://github.com/user-attachments/assets/4d0a1f43-7357-42e0-aee8-5b43fa9a48f0)
+
+* Acitivity not in grey matter
+![Screenshot 2024-09-13 150658](https://github.com/user-attachments/assets/41e3cf22-9977-49fc-bde5-cd200d0591f9)
+![Screenshot 2024-09-13 150505](https://github.com/user-attachments/assets/3c6831f4-087d-4ab0-ae52-94a4ed548b68)
+
+* High frequency or very rythmic time series
+![Screenshot 2024-09-13 151212](https://github.com/user-attachments/assets/92ebed99-ff28-492b-9881-33613ecb0f6d)
+![Screenshot 2024-09-13 150023](https://github.com/user-attachments/assets/c1b71aa6-66b6-428f-8232-0caff2b58e97)
+![Screenshot 2024-09-13 150902](https://github.com/user-attachments/assets/34291e96-b38c-49f0-8f3f-be3eac6a2350)
+![Screenshot 2024-09-13 151327](https://github.com/user-attachments/assets/560cfb67-f97e-44bc-abf0-44e4837c402f)
+
+* Spread-out, high or single peak power spectra
+![Screenshot 2024-09-13 151454](https://github.com/user-attachments/assets/735f3f9d-5a2e-49bd-ab6f-cf41a3d409a5)
+![Screenshot 2024-09-13 151552](https://github.com/user-attachments/assets/6bc3ebdb-7582-40b7-97ec-fa66b41dbd70)
+
