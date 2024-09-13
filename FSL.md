@@ -28,6 +28,8 @@ The [FSL wiki](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/) has many tutorials for a
 
 e.g., module load fix
 
+For more detail on running FIX, look at [[ICA-FIX]]
+
 ### MSM
 
 * [MSM](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/MSM) is an important tool used in cortical registration
