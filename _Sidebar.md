@@ -16,6 +16,7 @@
 	- 3.1 [[BIDS]]
 	- 3.2 [[FreeSurfer]]
 	- 3.3 [[FSL]]
+		- 3.3.1 [[ICA-FIX]]
 	- 3.4 [[Connectome Workbench/wb_command]]
 	- 3.5 [[fMRIPrep]]
 	- 3.6 [[QSIPrep]]
