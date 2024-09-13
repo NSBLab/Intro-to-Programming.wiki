@@ -94,4 +94,6 @@ Run the following commands in terminal:
 
 `fix -a <full/path/to/subject/melodic/folder/subn.ica/fix4melview.txt> -m -h 2000`
 
+### 5th step: Quality control:
 
+Check the LOO results for false positives and false negative rates and manually check yor labels. You can do that through fsleyes, as shown above, or by ooking at the html reports genrated.
