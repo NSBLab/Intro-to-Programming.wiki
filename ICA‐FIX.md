@@ -46,19 +46,23 @@ There are a few resources you can use to help label these components. Here are t
 **Signs that something is noise:**
 
 * Ring-like activity around the head
+
 ![Screenshot 2024-09-13 150036](https://github.com/user-attachments/assets/6c2e1c83-72fb-4fde-9219-c590eb74f96d)
 ![Screenshot 2024-09-13 150058](https://github.com/user-attachments/assets/3aa01d88-cd3a-42ed-a305-a093221cd9dd)
 ![Screenshot 2024-09-13 151204](https://github.com/user-attachments/assets/cb86dc53-a880-47dc-8162-a209282551c4)
 
 * Unclustered activity
+
 ![Screenshot 2024-09-13 150205](https://github.com/user-attachments/assets/33f8206a-f273-44d8-ad47-b2218a472114)
 ![Screenshot 2024-09-13 150313](https://github.com/user-attachments/assets/19e2dbc8-07fb-48e2-9b85-9295f79a6476)
 
 * Activity in a nice straight line
+
 ![Screenshot 2024-09-13 150233](https://github.com/user-attachments/assets/cc5c079b-ad52-4259-ab74-f496c39b5e68)
 ![Screenshot 2024-09-13 150617](https://github.com/user-attachments/assets/4d0a1f43-7357-42e0-aee8-5b43fa9a48f0)
 
 * Acitivity not in grey matter
+
 ![Screenshot 2024-09-13 150658](https://github.com/user-attachments/assets/41e3cf22-9977-49fc-bde5-cd200d0591f9)
 ![Screenshot 2024-09-13 150505](https://github.com/user-attachments/assets/3c6831f4-087d-4ab0-ae52-94a4ed548b68)
 
@@ -72,3 +76,10 @@ There are a few resources you can use to help label these components. Here are t
 ![Screenshot 2024-09-13 151454](https://github.com/user-attachments/assets/735f3f9d-5a2e-49bd-ab6f-cf41a3d409a5)
 ![Screenshot 2024-09-13 151552](https://github.com/user-attachments/assets/6bc3ebdb-7582-40b7-97ec-fa66b41dbd70)
 
+After you have labelled all the components, you can save them by clicking **Save labels** (located in the purple box shown in fig1). You should save them as hand_labels.txt on the same folder as filtered_fun_data.ica
+
+### 3rd step: Train the classifier:
+
+You can do that by running `fix -t </full/path/to/output/> [-l] </path/to/sub1.ica.> </path/to/sub2.ica>...`
+
+###
