@@ -80,6 +80,18 @@ After you have labelled all the components, you can save them by clicking **Save
 
 ### 3rd step: Train the classifier:
 
-You can do that by running `fix -t </full/path/to/output/> [-l] </path/to/sub1.ica.> </path/to/sub2.ica>...`
+You can do that by running `fix -t </full/path/to/output/> [-l] <full/path/to/subject/melodic/folder/sub1.ica> <full/path/to/subject/melodic/folder/sub2.ica>...`
 
-###
+### 4th step: Run FIX
+
+Now you need to extract features from every subject, then automatically labels their components, and finally remove the 'bad' components. At this stage, you're going to need to choose a threashold for cleaning, we recommend trying a few, like 5, 10, 20, 30, 40, 50. The higher the number, the more aggressive FIX will be. You can also apply a highpass filter. If you do, we recommnd 2000.
+
+Run the following commands in terminal:
+
+`fix -f <full/path/to/subject/melodic/folder/subn.ica>`
+
+`fix -c <full/path/to/subject/melodic/folder/subn.ica> </full/path/to/training/classifier.RData <threshold>`
+
+`fix -a <full/path/to/subject/melodic/folder/subn.ica/fix4melview.txt> -m -h 2000`
+
+
