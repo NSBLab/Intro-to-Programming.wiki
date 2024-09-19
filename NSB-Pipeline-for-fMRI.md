@@ -152,7 +152,11 @@ Also check that the transforms worked by overlay using fsleyes.
 
 ![image](https://github.com/user-attachments/assets/4008d29a-1f6a-4512-a56f-f3e7b206ff5b)
 
-4) Perform regression on the NON smoothed ICA denoised image e.g. using fsl_regfilt
+4) Find the differences between successive points (`dx[i] = x[i] - x[i-1]`) to approximate the numerical derivatives of these tissue specific timeseries (same method as in fMRIPrep to derive tissue specific timeseries vectors - but they do not erode their masks)
+
+5) Calculate the squares of the raw tissue specific timeseries and their derivatives
+
+6) Merge the Friston 24 motion parameter vectors (3 translation params, 3 rotation params, each with derivatives, powers, and power derivatives) from the fMRIPrep Confounds `.tsv` file with the raw, derivative and power derivative WM/CSF/GM timeseries vectors. Perform regression on the NON smoothed ICA denoised image e.g. using fsl_regfilt
 
 NOW, we can move on to filtering to remove physiological noise - which tends to be between .2 - .5 Hz. Below is an example in Python.
 
