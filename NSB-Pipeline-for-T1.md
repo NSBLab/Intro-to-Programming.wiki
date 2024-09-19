@@ -68,11 +68,14 @@ end
 % Supply to recon-all
 
 end
+```
 
 I then typically call on the script from the command line e.g. 
 
-`#Move to directory of the .mat file first then run. Make sure $s is set`
-`matlab -nodisplay -r "cd('/home/tconstab1/kg98_scratch/Toby/WHOLEMBBP/workspace'); Step2_presurfer_function($s);exit"`
+```
+#Move to directory of the .mat file first then run. Make sure $s is set
+matlab -nodisplay -r "cd('/home/tconstab1/kg98_scratch/Toby/WHOLEMBBP/workspace'); Step2_presurfer_function($s);exit"
+```
 
 ## Notes on limbic reconstruction
 Freesurfer has limbic reconstruction currently available (08/2023) - but we caution that this is still a work in progress. We hope that more research will become available on the accuracy of Freesurfer’s `sclimbic`. 
