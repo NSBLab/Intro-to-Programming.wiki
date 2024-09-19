@@ -26,70 +26,47 @@ To run presurfer, clone the repository into your utils directory. You may also n
 
 I set up my own presurfer function in a matlab file like below (ie. where `s` is a subject number ie. `10` for `sub-10`):
 
-`function Step2_presurfer_function(s)`
+`function Step2_presurfer_function(s)
 
-`%Load packages`
+addpath(genpath('~/kg98_scratch/Toby/utils/presurfer'))
+addpath(genpath('~/kg98_scratch/Toby/utils/spm12'))
 
-`addpath(genpath('~/kg98_scratch/Toby/utils/presurfer'))`
 
-`addpath(genpath('~/kg98_scratch/Toby/utils/spm12'))`
+direc = fullfile(sprintf('~/kg98_scratch/Toby/WHOLEMBBP/workspace/DICOM_DIR/MRH106_MBBP%i_MR01', s));
+cd(direc)
+% MP2RAGE pre-processing Start-to-finish
+UNI=fullfile(pwd, (sprintf('%i_uni_T1w.nii', s)));
+INV2=fullfile(pwd, (sprintf('%i_inv2_T1w.nii', s)));
+% ########################################################################
+% STEP - 0 : (optional) MPRAGEise UNI
+% ########################################################################
+UNI_out = presurf_MPRAGEise(INV2,UNI); % Outputs presurf_MPRAGEise directory
 
-`%Move to inv2/uni nifti location`
+% ########################################################################
+% STEP - 1 : Pre-process INV2 to get STRIPMASK
+% ########################################################################
+presurf_INV2(INV2); % Outputs presurf_INV2 directory
 
-`direc = fullfile(sprintf('~/kg98_scratch/Toby/WHOLEMBBP/workspace/DICOM_DIR/MRH106_MBBP%i_MR01', s));`
+% ########################################################################
+% STEP - 3 : Pre-process UNI to get BRAINMASK
+% ########################################################################
+% Change UNI path to that of the MPRAGEised UNI if Step-0 was done
+if exist('UNI_out','var')
+    presurf_UNI(UNI_out); % Outputs presurf_UNI directory
+else
+    presurf_UNI(UNI);
+end
 
-`cd(direc)`
+% ########################################################################
+% STEP - 4 : Prepare for Freesurfer
+% ########################################################################
 
-`% MP2RAGE pre-processing Start-to-finish`
+% Load the MPRAGEised UNI image and STRIPMASK in ITK-SNAP
+% Clean the mask in the regions-of-interest and save
+% Multiply the MPRAGEised UNI with the manually edited STRIPMASK
+% Supply to recon-all
 
-`UNI=fullfile(pwd, (sprintf('%i_uni_T1w.nii', s)));`
-
-`INV2=fullfile(pwd, (sprintf('%i_inv2_T1w.nii', s)));`
-
-`% ########################################################################`
-
-`% STEP - 0 : (optional) MPRAGEise UNI`
-
-`% ########################################################################`
-
-`UNI_out = presurf_MPRAGEise(INV2,UNI); % Outputs presurf_MPRAGEise directory`
-
-`% ########################################################################`
-
-`% STEP - 1 : Pre-process INV2 to get STRIPMASK`
-
-`% ########################################################################`
-
-`presurf_INV2(INV2); % Outputs presurf_INV2 directory`
-
-`% ########################################################################`
-
-`% STEP - 3 : Pre-process UNI to get BRAINMASK`
-
-`% ########################################################################`
-
-`% Change UNI path to that of the MPRAGEised UNI if Step-0 was done`
-
-`if exist('UNI_out','var')`
-
-    `presurf_UNI(UNI_out); % Outputs presurf_UNI directory`
-
-`else`
-
-    `presurf_UNI(UNI);`
-
-`end`
-
-`% ########################################################################`
-`% STEP - 4 : Prepare for Freesurfer`
-`% ########################################################################`
-
-`% Load the MPRAGEised UNI image and STRIPMASK in ITK-SNAP`
-`% Clean the mask in the regions-of-interest and save`
-`% Multiply the MPRAGEised UNI with the manually edited STRIPMASK`
-`% Supply to recon-all`
-
-`end`
+end`
 
 I then typically call on the script from the command line e.g. 
 
