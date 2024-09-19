@@ -6,7 +6,7 @@
 
 At NSB, many of us prefer `lavaan` over MPlus - particularly for more basic models. However, one cannot run person-centred dimension reduction (or mixture modelling) in `lavaan` - one would have to move to MPlus for this.
 
-If you are working mostly in R anyway, I would typically suggest `lavaan` over MPlus.
+If you are working mostly in R anyway, I would typically suggest `lavaan` over MPlus. For people more familiar with coding especially, `lavaan` is typically much more intuitive.
 
 Please check out the following pages for tutorials and other helpful information on using `lavaan` :
 
