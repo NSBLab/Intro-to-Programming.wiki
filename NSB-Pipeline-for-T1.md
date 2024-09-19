@@ -22,6 +22,8 @@ In the MP2Rage sequence, two T1 measurements are taken at slightly different inv
 
 The best method of cleaning we have come across is the _presurfer_ package - this creates a series of masks based on the non-noisy, high contrast inv2 image using AFNI to get a map of the CSF and the air outside of the skull, which is then applied to the unified image (since it is in the same space), thereby cutting out areas affected by problematic noise. The end result of _presurfer_ is a skullstripped image - which the creators say is intended to be passed to Freesurfer for reconstruction. _However_, freesurfer requires a full head for accurate Talairach registration (you will also need intracranial volume estimation). Hence, we just use the full uni image once it has been noise scrubbed (includes brain and skull). 
 
+https://github.com/srikash/presurfer
+
 To run presurfer, clone the repository into your utils directory. You may also need your own copy of spm12.
 
 I set up my own presurfer function in a matlab file like below (ie. where `s` is a subject number ie. `10` for `sub-10`):
