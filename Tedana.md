@@ -18,9 +18,58 @@ tedana works pretty well with fMRIPrep.
 As of 19/09/24, one should run fMRIPrep with the --me-output-echos argument such that all echos are preprocessed individually (however, some operations, such as head motion correction, will be estimated using the first echo only, and then applied to all subsequent echos)
 I tend to run my analyses by executing .py docs from the command line in bash. All one needs to do is run _import argparse_ and _from tedana import workflows_ in the .py doc - and import any other desired libraries (e.g. _import os_ to make directories), and then run tedana like so:
 
-![image](https://github.com/user-attachments/assets/363f6a1b-5fa1-44c6-a217-a03a4a72e017)
+```
+parser = argparse.ArgumentParser()
+parser.add_argument('--task', default=None, type=str, help="This is the task name (e.g. rest)")
+parser.add_argument('--subj_id', default=None, type=int, help="Subj number")
+parser.add_argument('--MY_OUT_DIR', default=None, type=str, help="out_dir for tedana")
+parser.add_argument('--echotimes', default=None, type=str, help="echotimes")
+parser.add_argument('--echofiles', default=None, type=str, help="echo files")
+parser.add_argument('--FMRIPREP_MASK', default=None, type=str, help="prep mask")
 
-![image](https://github.com/user-attachments/assets/b057c87a-eb77-45dd-8362-9b27eb6e9d7b)
+echofiles=args.echofiles
+echotimes=args.echotimes
+task=args.task
+subj_id=args.subj_id
+MY_OUT_DIR = args.MY_OUT_DIR
+FMRIPREP_MASK = args.FMRIPREP_MASK
+
+os.makedirs(out_dir_tedana_mix, exist_ok=True)
+workflows.tedana_workflow(
+            echofiles,
+            echotimes,
+            out_dir=MY_OUT_DIR,
+            prefix="sub-%s_task-%s-Native" % (subj_id, task),
+            t2smap=t2star,
+            fittype="curvefit",
+            tedpca="kic",
+            verbose=True,
+            gscontrol=None,
+            debug=True,
+            mask=FMRIPREP_MASK
+)
+```
+
+```
+#!/bin/bash
+
+# Define arguments
+TASK="rest"
+SUBJ_ID=01
+MY_OUT_DIR="/path/to/output_dir"
+ECHOTIMES="13.3,30.0,45.0"
+ECHOFILES="/path/to/echo1,/path/to/echo2,/path/to/echo3"
+FMRIPREP_MASK="/path/to/fmriprep_mask.nii.gz"
+
+# Run the Python script with the arguments
+python my_tedana_script.py \
+  --task $TASK \
+  --subj_id $SUBJ_ID \
+  --MY_OUT_DIR $MY_OUT_DIR \
+  --echotimes $ECHOTIMES \
+  --echofiles $ECHOFILES \
+  --FMRIPREP_MASK $FMRIPREP_MASK
+```
 
 
 **SPECIAL NOTES ON USEAGE:**
