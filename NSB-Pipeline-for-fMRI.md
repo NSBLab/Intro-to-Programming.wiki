@@ -1,18 +1,6 @@
 # NSB Pipeline for fMRI
-1. BIDSify your data
-2. fMRIPrep your data
-	- Include fieldmaps or reverse phase-encoded images where possible
-3. Melodic (FSL)
-	- BBR is ideal
-   	- Ensure many of the preprocessing steps that would have already been done by fMRIPrep is not run again by Melodic
-4. ICA Fix
-	- Train the model on a subset of your specific data rather than rely on the weights available
-5. Quality Control
-	- Look at your data and go through quality conrol metrics
 
-- Notes on multiecho data: If your data are multi echo, you will need to run fMRIPrep on each echo separately using the `–me-output-echos` argument, and use tedana to denoise and combine the echos into one representation.
-- Notes on multiband data: Ensure slice timing correction _is **off**_. Leaving this on can cause issues. We do not need slice timing if the TR is under 1 sec.
-
+fMRI can be tricky to preprocess, depending on the information available. We have put together some basic recommendations below:
 
 <html xmlns:v="urn:schemas-microsoft-com:vml"
 xmlns:o="urn:schemas-microsoft-com:office:office"
@@ -129,5 +117,43 @@ Large (e.g. >100 subjects) | Yes | Yes | fMRIPrep + ICA-FIX + Friston24R + WMSR 
 
 </html>
 
+The very first step would be to make sure your data is in BIDS format for fMRIPrep to recognise. BIDSification + fMRIPrep is always the first step. If you have multiband data, turn slice timing off in fMRIPrep. If your data is multi-echo, you will need to raise the --me-output-echos flag for independent echo preprocessing. 
+
+SPECIAL NOTE ON AROMA/FIX AFTER PREP: fMRIPrep runs mcflirt for us (yay!) - we can point at this file when running AROMA, or copy it into the MELODIC/FEAT directory prior to running FIX.
+
+**CAUTION**
+
+If you are running FIX after fMRIPrep, MAKE SURE ALL OF THE DENOISING STRATEGIES ARE TURNED OFF IN MELODIC/FEAT. **This is incredibly important**. Doubling up on data preprocessing can lead to some very odd/strange/plain wrong consequences. Also, if you smooth by hand yourself prior to MELODIC/FEAT, make sure the spatial smoothing is set to 0.
+
+SPECIAL NOTE ON SPATIAL SMOOTHING: fMRIPrep does not apply any spatial smoothing in the workflow it implements. tedana developers do not recommend spatial smoothing, so you will not really need to worry about adding any intermediary steps in a multi-echo pipeline between the fMRIPrep and tedana workflows (see more on using tedana after fMRIPrep in the tedana section of the wiki). Special care needs to be paid if applying ICA-FIX or ICA-AROMA, though. Spatial smoothing to a degree of ~3mm-6mm is generally recommended prior to either of these approaches. Historically, we have generally estimated noise components on the spatially smoothed data, and then stripped the noise components using fsl_regfilt:
+
+_fsl_regfilt -i original_nonsmoothed_data -o denoised_data -d filtered_func_data.ica/melodic_mix -f "2,5,9"_
+
+One can then apply the WM/CSF/GM SRs at the same time as stripping noise ICs (better for preserving degrees of freedom) on the NON smoothed data, or after stripping the noise ICs from the NON smoothed fMRI img (may be better for removal of any residual noise not captured during ICA denoising). The latter approach tends to be more widely practiced.
+
+To perform WM / CSF/ GM signal regression using fMRIPrep outputs, follow the following steps:
+
+1) Binarise and resample the masks to BOLD space using the transforms available.
+
+![image](https://github.com/user-attachments/assets/be3f7d59-7abd-47fc-8ce1-0bf6ae9aca05)
+
+Also check that the transforms worked by overlay using fsleyes.
+
+2) Erode the CSF / WM masks to avoid partial voluming effects. We tend to erode the masks up to 5 times - selecting the latest erosion iteration that maintains at least 5 voxels in the mask.
+
+![image](https://github.com/user-attachments/assets/46b7b9bd-ee22-4d40-bfd5-fbb3d150dc15)
+
+3) Extract the timeseries from the NON smoothed ICA denoised image using fslmeants
+
+![image](https://github.com/user-attachments/assets/4008d29a-1f6a-4512-a56f-f3e7b206ff5b)
+
+4) Perform regression on the NON smoothed ICA denoised image e.g. using fsl_regfilt
+
+NOW, we can move on to filtering to remove physiological noise - which tends to be between .2 - .5 Hz. Below is an example in Python.
+
+![image](https://github.com/user-attachments/assets/9ac038a6-cf93-4625-8aa5-3c0714b27820)
+
+This method of filtering is particularly important if the data is multiband with a TR <1sec - incredibly fast acquisition sequences are associated with increased amounts of physiological noise due to the faster sampling. 
 
 
+**The last step is fMRI QC. Please refer to the fMRI QC wiki page for more details.**
