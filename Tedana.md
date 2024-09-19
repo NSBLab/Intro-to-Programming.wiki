@@ -1,6 +1,6 @@
 # tedana
 
-**tedana is a package used for preprocessing multi-echo (ME) fMRI data.**
+**tedana is a PYTHON BASED package used for preprocessing multi-echo (ME) fMRI data.**
 Multi-echo data acquisitions involve collecting multiple 'snapshots' of the data per radio-frequency (RF) pulse (hence the term - multi-echo). Most fMRI acquisitions involve only one 'snapshot' per RF pulse.
 
 There are two main benefits of ME acquisitions - both of which can be achieved using tedana.
@@ -12,6 +12,10 @@ Different tissue types are known to decay at different rates after an RF pulse -
 
 tedana works pretty well with fMRIPrep.
 As of 19/09/24, one should run fMRIPrep with the --me-output-echos argument such that all echos are preprocessed individually (however, some operations, such as head motion correction, will be estimated using the first echo only, and then applied to all subsequent echos)
-Following this, one can run tedana preprocessing on the subject's preprocessed data as follows:
+I tend to run my analyses by executing .py docs from the command line in bash. All one needs to do is run import argparse and from tedana import workflows - and import any other desired libraries (e.g. import os to make directories), and then run the preprocessing as follows:
+
+![image](https://github.com/user-attachments/assets/363f6a1b-5fa1-44c6-a217-a03a4a72e017)
 
 ![image](https://github.com/user-attachments/assets/6ea15e49-ea91-40c8-b5dc-7330c4b5481c)
+
+
