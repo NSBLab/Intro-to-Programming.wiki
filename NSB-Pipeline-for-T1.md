@@ -29,33 +29,55 @@ I set up my own presurfer function in a matlab file like below (ie. where `s` is
 `function Step2_presurfer_function(s)`
 
 `%Load packages`
+
 `addpath(genpath('~/kg98_scratch/Toby/utils/presurfer'))`
+
 `addpath(genpath('~/kg98_scratch/Toby/utils/spm12'))`
 
 `%Move to inv2/uni nifti location`
+
 `direc = fullfile(sprintf('~/kg98_scratch/Toby/WHOLEMBBP/workspace/DICOM_DIR/MRH106_MBBP%i_MR01', s));`
+
 `cd(direc)`
+
 `% MP2RAGE pre-processing Start-to-finish`
+
 `UNI=fullfile(pwd, (sprintf('%i_uni_T1w.nii', s)));`
+
 `INV2=fullfile(pwd, (sprintf('%i_inv2_T1w.nii', s)));`
+
 `% ########################################################################`
+
 `% STEP - 0 : (optional) MPRAGEise UNI`
+
 `% ########################################################################`
+
 `UNI_out = presurf_MPRAGEise(INV2,UNI); % Outputs presurf_MPRAGEise directory`
 
 `% ########################################################################`
+
 `% STEP - 1 : Pre-process INV2 to get STRIPMASK`
+
 `% ########################################################################`
+
 `presurf_INV2(INV2); % Outputs presurf_INV2 directory`
 
 `% ########################################################################`
+
 `% STEP - 3 : Pre-process UNI to get BRAINMASK`
+
 `% ########################################################################`
+
 `% Change UNI path to that of the MPRAGEised UNI if Step-0 was done`
+
 `if exist('UNI_out','var')`
+
     `presurf_UNI(UNI_out); % Outputs presurf_UNI directory`
+
 `else`
+
     `presurf_UNI(UNI);`
+
 `end`
 
 `% ########################################################################`
