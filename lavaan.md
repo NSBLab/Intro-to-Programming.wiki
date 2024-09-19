@@ -1,4 +1,4 @@
-#lavaan
+# lavaan
 
 `lavaan` is a freely available R package - which IMO serves as the main competition against Mplus.
 
