@@ -26,7 +26,8 @@ To run presurfer, clone the repository into your utils directory. You may also n
 
 I set up my own presurfer function in a matlab file like below (ie. where `s` is a subject number ie. `10` for `sub-10`):
 
-`function Step2_presurfer_function(s)
+```matlab
+function Step2_presurfer_function(s)
 
 addpath(genpath('~/kg98_scratch/Toby/utils/presurfer'))
 addpath(genpath('~/kg98_scratch/Toby/utils/spm12'))
@@ -66,7 +67,7 @@ end
 % Multiply the MPRAGEised UNI with the manually edited STRIPMASK
 % Supply to recon-all
 
-end`
+end
 
 I then typically call on the script from the command line e.g. 
 
