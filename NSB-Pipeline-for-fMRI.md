@@ -140,7 +140,21 @@ To perform WM / CSF/ GM signal regression using fMRIPrep outputs, follow the fol
 
 1) Resample the masks to BOLD space (first volume) using the transforms available.
 
-![image](https://github.com/user-attachments/assets/be3f7d59-7abd-47fc-8ce1-0bf6ae9aca05)
+```
+output_dir=/home/tconstab1/kg98_scratch/Toby/WHOLEMBBP/workspace/PipelineComparisons/ResampleT1TisseuMaskstoNative
+freesurfer_dir=/home/tconstab1/kg98_scratch/Toby/WHOLEMBBP/workspace/derivatives/fmriPREP_pepolar/rest
+
+cd $output_dir
+
+if [ ! -d ${output_dir}/sub-${s} ]; then
+	mkdir sub-${s}
+	fslroi ${freesurfer_dir}/sub-${s}/func/sub-${s}_task-rest_dir-RL_echo-2_desc-preproc_bold.nii.gz sub-${s}/sub-${s}_firstvolume_task-rest_dir-RL_echo-2_desc-preproc_bold.nii.gz 0 1
+	for TISSUE in CSF WM GM
+	do
+	antsApplyTransforms -d 3 -i ${freesurfer_dir}/sub-${s}/anat/sub-${s}_label-${TISSUE}_probseg.nii.gz -r $output_dir/sub-${s}/sub-${s}_firstvolume_task-rest_dir-RL_echo-2_desc-preproc_bold.nii.gz -o sub-${s}/sub-${s}_label-${TISSUE}_probseg_Native.nii.gz -n Linear -t ${freesurfer_dir}/sub-${s}/func/sub-${s}_task-rest_dir-RL_from-T1w_to-scanner_mode-image_xfm.txt
+	done
+fi
+```
 
 
 _**Also check that the transforms worked by overlay using fsleyes.**_
@@ -148,12 +162,51 @@ _**Also check that the transforms worked by overlay using fsleyes.**_
 
 2) Erode the CSF / WM masks to avoid partial voluming effects. We tend to erode the masks up to 5 times - selecting the latest erosion iteration that maintains at least 5 voxels in the mask. We do not worry about this for the GM mask.
 
-![image](https://github.com/user-attachments/assets/46b7b9bd-ee22-4d40-bfd5-fbb3d150dc15)
+
+```
+    		#Erode CSF mask once
+    		fslmaths ${csf_probability_map} -ero -kernel 3D sub-${s}_space-NATIVE_label-CSF_probseg_eroded_1_times.nii.gz
+    		#Erode wm mask 5x
+    		input_mask=${wm_probability_map}
+    		for ((i = 1; i < 6; i++)); do
+        			output_mask="sub-${s}_space-NATIVE_label-WM_probseg_eroded_${i}_times.nii.gz"
+        			fslmaths "${input_mask}" -ero -kernel 3D "${output_mask}"
+        			input_mask="${output_mask}"
+    		done
+			# Find the file with most erosions and at least 5 voxels
+			selected_wm_mask=""
+			for ((i = 5; i >= 1; i--)); do
+    				mask="sub-${s}_space-NATIVE_label-WM_probseg_eroded_${i}_times.nii.gz"
+    				voxel_count=$(fslstats "${mask}" -V | awk '{print $1}')
+            
+    				if [ "${voxel_count}" -ge 5 ]; then
+        				selected_wm_mask="${mask}"
+        				break
+    				fi
+			done
+
+			# Define filenames for the best eroded WM mask and eroded CSF mask
+			mv ${selected_wm_mask} best_erosion_${selected_wm_mask}
+
+			#The CSF erosion sometimes deletes ALL voxels. If so, use original mask
+			selected_eroded_csf_mask=sub-${s}_space-NATIVE_label-CSF_probseg_eroded_1_times.nii.gz
+            voxel_count_CSF=$(fslstats "sub-${s}_space-NATIVE_label-CSF_probseg_eroded_1_times.nii.gz" -V | awk '{print $1}')
+			selected_eroded_csf_mask=${selected_eroded_csf_mask}
+    		if [ "${voxel_count_CSF}" -ge 5 ]; then
+        		selected_eroded_csf_mask=${csf_probability_map}
+    		fi
+			mv ${selected_eroded_csf_mask} best_erosion_${selected_eroded_csf_mask}
+```
 
 
 3) Extract the timeseries from the NON smoothed ICA denoised image using fslmeants
 
-![image](https://github.com/user-attachments/assets/4008d29a-1f6a-4512-a56f-f3e7b206ff5b)
+
+```
+fslmeants -i $input_file_aroma -m ${csf_probability_map} -o ${confounds_output}/sub-${s}_average_csf_signal.txt
+fslmeants -i $input_file_aroma -m ${wm_probability_map} -o ${confounds_output}/sub-${s}_average_wm_signal.txt
+fslmeants -i $input_file_aroma -m ${gm_probability_map} -o ${confounds_output}/sub-${s}_average_gm_signal.txt
+```
 
 
 4) Find the differences between successive points (`dx[i] = x[i] - x[i-1]`) to approximate the numerical derivatives of these tissue specific timeseries vectors (same method as in fMRIPrep to derive tissue specific timeseries vector derivatives - but they do not erode their masks)
@@ -165,7 +218,27 @@ _**Also check that the transforms worked by overlay using fsleyes.**_
 
 NOW, we can move on to filtering to remove physiological noise - which tends to be between .2 - .5 Hz. Below is an example in Python.
 
-![image](https://github.com/user-attachments/assets/9ac038a6-cf93-4625-8aa5-3c0714b27820)
+```
+fmri_img_masked = nilearn.masking.apply_mask(fmri_img, wholebrain_mask, dtype='f', smoothing_fwhm=None, ensure_finite=True)
+#The above masking will create a 2D mat with voxels as cols and time points as rows. So we need to transpose the matrix
+fmri_img_masked = np.transpose(fmri_img_masked)
+print('fMRI shape: voxels by time')
+print(np.shape(fmri_img_masked))
+
+# Big shout out to Kane here
+freq = np.array([0.2, 0.5]) #Frequencies for phys noise
+nyq = (1 / tr)/2 # Nyquist frequency
+Wn = freq / nyq  # Cutoff frequencies
+order = 10  # Filter order
+
+# Construct Butterworth filter
+B, A = butter(order, Wn, btype='bandstop')
+
+# Apply the filter
+filtered_voxel_by_time = filtfilt(B, A, fmri_img_masked)
+print('Filtered fMRI shape: voxels by time')
+print(np.shape(filtered_voxel_by_time))
+```
 
 This method of filtering is particularly important if the data is multiband with a TR <1sec - incredibly fast acquisition sequences are associated with increased amounts of physiological noise due to the faster sampling. 
 
