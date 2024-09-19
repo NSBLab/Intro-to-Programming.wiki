@@ -132,13 +132,13 @@ If you are running FIX after fMRIPrep, MAKE SURE ALL OF THE DENOISING STRATEGIES
 
 SPECIAL NOTE ON SPATIAL SMOOTHING: fMRIPrep does not apply any spatial smoothing in the workflow it implements. tedana developers do not recommend spatial smoothing, so you will not really need to worry about adding any intermediary steps in a multi-echo pipeline between the fMRIPrep and tedana workflows (see more on using tedana after fMRIPrep in the tedana section of the wiki). Special care needs to be paid if applying ICA-FIX or ICA-AROMA, though. Spatial smoothing to a degree of ~3mm-6mm is generally recommended prior to either of these approaches. Historically, we have generally estimated noise components on the spatially smoothed data, and then stripped the noise components using fsl_regfilt:
 
-_fsl_regfilt -i original_nonsmoothed_data -o denoised_data -d filtered_func_data.ica/melodic_mix -f "2,5,9"_
+`fsl_regfilt -i original_nonsmoothed_data -o denoised_data -d filtered_func_data.ica/melodic_mix -f "2,5,9"`
 
 One can then apply the WM/CSF/GM SRs at the same time as stripping noise ICs (better for preserving degrees of freedom) on the NON smoothed data, or after stripping the noise ICs from the NON smoothed fMRI img (may be better for removal of any residual noise not captured during ICA denoising). The latter approach tends to be more widely practiced.
 
 To perform WM / CSF/ GM signal regression using fMRIPrep outputs, follow the following steps:
 
-1) Binarise and resample the masks to BOLD space using the transforms available.
+1) Resample the masks to BOLD space (first volume) using the transforms available.
 
 ![image](https://github.com/user-attachments/assets/be3f7d59-7abd-47fc-8ce1-0bf6ae9aca05)
 
