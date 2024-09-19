@@ -144,7 +144,7 @@ To perform WM / CSF/ GM signal regression using fMRIPrep outputs, follow the fol
 
 Also check that the transforms worked by overlay using fsleyes.
 
-2) Erode the CSF / WM masks to avoid partial voluming effects. We tend to erode the masks up to 5 times - selecting the latest erosion iteration that maintains at least 5 voxels in the mask.
+2) Erode the CSF / WM masks to avoid partial voluming effects. We tend to erode the masks up to 5 times - selecting the latest erosion iteration that maintains at least 5 voxels in the mask. We do not worry about this for the GM mask.
 
 ![image](https://github.com/user-attachments/assets/46b7b9bd-ee22-4d40-bfd5-fbb3d150dc15)
 
