@@ -142,21 +142,26 @@ To perform WM / CSF/ GM signal regression using fMRIPrep outputs, follow the fol
 
 ![image](https://github.com/user-attachments/assets/be3f7d59-7abd-47fc-8ce1-0bf6ae9aca05)
 
-Also check that the transforms worked by overlay using fsleyes.
+
+_**Also check that the transforms worked by overlay using fsleyes.**_
+
 
 2) Erode the CSF / WM masks to avoid partial voluming effects. We tend to erode the masks up to 5 times - selecting the latest erosion iteration that maintains at least 5 voxels in the mask. We do not worry about this for the GM mask.
 
 ![image](https://github.com/user-attachments/assets/46b7b9bd-ee22-4d40-bfd5-fbb3d150dc15)
 
+
 3) Extract the timeseries from the NON smoothed ICA denoised image using fslmeants
 
 ![image](https://github.com/user-attachments/assets/4008d29a-1f6a-4512-a56f-f3e7b206ff5b)
 
-4) Find the differences between successive points (`dx[i] = x[i] - x[i-1]`) to approximate the numerical derivatives of these tissue specific timeseries (same method as in fMRIPrep to derive tissue specific timeseries vectors - but they do not erode their masks)
 
-5) Calculate the squares of the raw tissue specific timeseries and their derivatives
+4) Find the differences between successive points (`dx[i] = x[i] - x[i-1]`) to approximate the numerical derivatives of these tissue specific timeseries vectors (same method as in fMRIPrep to derive tissue specific timeseries vector derivatives - but they do not erode their masks)
 
-6) Merge the Friston 24 motion parameter vectors (3 translation params, 3 rotation params, each with derivatives, powers, and power derivatives) from the fMRIPrep Confounds `.tsv` file with the raw, derivative and power derivative WM/CSF/GM timeseries vectors. Perform regression on the NON smoothed ICA denoised image e.g. using fsl_regfilt
+5) Calculate the squares of the raw tissue specific timeseries vectors and their derivatives
+
+6) Merge the Friston 24 motion parameter vectors (3 translation params, 3 rotation params, each with derivatives, powers, and power derivatives) from the fMRIPrep Confounds `.tsv` file with the raw, derivative and power derivative WM/CSF/GM timeseries vectors. Perform regression on the NON smoothed ICA denoised image e.g. using fsl_regfilt (NOTE - other methods of regression are available - e.g. clean_img and signal_clean in python - these tend to result in images that look nothing like an fMRI image! Myself and others prefer fsl for this reason).
+
 
 NOW, we can move on to filtering to remove physiological noise - which tends to be between .2 - .5 Hz. Below is an example in Python.
 
