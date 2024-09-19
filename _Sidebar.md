@@ -21,6 +21,7 @@
 	- 3.5 [[fMRIPrep]]
 	- 3.6 [[QSIPrep]]
 	- 3.7 [[HCP Pipeline]]
+	- 3.8 [[tedana]]
 - 4.0 Quality control
 	- 4.1 [[MRIQC]]
 	- 4.2 [[Common Artefacts]]
