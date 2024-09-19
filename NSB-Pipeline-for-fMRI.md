@@ -121,6 +121,11 @@ The very first step would be to make sure your data is in BIDS format for fMRIPr
 
 SPECIAL NOTE ON AROMA/FIX AFTER PREP: fMRIPrep runs mcflirt for us (yay!) - we can point at this file when running AROMA, or copy it into the MELODIC/FEAT directory prior to running FIX.
 
+e.g.
+
+/home/tconstab1/kg98_scratch/Toby/derivatives/fMRIPrep/rest/work/fmriprep_23_1_wf/single_subject_${s}_wf/func_preproc_task_rest_dir_RL_echo_1_wf/bold_hmc_wf/mcflirt/sub-${s}_*mcf.nii.gz.par
+
+
 **CAUTION**
 
 If you are running FIX after fMRIPrep, MAKE SURE ALL OF THE DENOISING STRATEGIES ARE TURNED OFF IN MELODIC/FEAT. **This is incredibly important**. Doubling up on data preprocessing can lead to some very odd/strange/plain wrong consequences. Also, if you smooth by hand yourself prior to MELODIC/FEAT, make sure the spatial smoothing is set to 0.
