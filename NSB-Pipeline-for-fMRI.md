@@ -1,6 +1,6 @@
 # NSB Pipeline for fMRI
 
-fMRI can be tricky to preprocess, depending on the information available. We have put together some basic recommendations below:
+fMRI can be tricky to preprocess, depending on the information available and the fMRI acquisition sequence. We have put together some basic recommendations below:
 
 <html xmlns:v="urn:schemas-microsoft-com:vml"
 xmlns:o="urn:schemas-microsoft-com:office:office"
