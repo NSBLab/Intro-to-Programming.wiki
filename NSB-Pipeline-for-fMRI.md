@@ -119,7 +119,7 @@ Large (e.g. >100 subjects) | Yes | Yes | fMRIPrep + ICA-FIX + Friston24R + WMSR 
 
 The very first step would be to make sure your data is in BIDS format for fMRIPrep to recognise. BIDSification + fMRIPrep is always the first step. If you have multiband data, turn slice timing off in fMRIPrep. If your data is multi-echo, you will need to raise the --me-output-echos flag for independent echo preprocessing. 
 
-SPECIAL NOTE ON AROMA/FIX AFTER PREP: fMRIPrep runs mcflirt for us (yay!) - we can point at this file when running AROMA, or copy it into the MELODIC/FEAT directory prior to running FIX.
+SPECIAL NOTE ON AROMA/FIX AFTER PREP: fMRIPrep runs mcflirt for us already (yay!) - and this is required by AROMA/FIX. However, it is hidden in the work folder. We can point to this file when running AROMA, or copy it into the MELODIC/FEAT directory prior to running FIX.
 
 e.g.
 
