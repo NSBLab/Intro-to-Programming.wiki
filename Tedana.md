@@ -16,6 +16,5 @@ I tend to run my analyses by executing .py docs from the command line in bash. A
 
 ![image](https://github.com/user-attachments/assets/363f6a1b-5fa1-44c6-a217-a03a4a72e017)
 
-![image](https://github.com/user-attachments/assets/6ea15e49-ea91-40c8-b5dc-7330c4b5481c)
-
+![image](https://github.com/user-attachments/assets/b057c87a-eb77-45dd-8362-9b27eb6e9d7b)
 
