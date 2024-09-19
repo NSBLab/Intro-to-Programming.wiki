@@ -5,9 +5,11 @@ Multi-echo data acquisitions involve collecting multiple 'snapshots' of the data
 
 There are two main benefits of ME acquisitions - both of which can be achieved using tedana.
 **a) Data across echoes can be combined to create an 'optimum-combination' in which signal drop-out is minimised and signal is maximised**
+
 In tedana, a weighted average is applied to combine echoes such that echoes occurring around the 30-60ms post RF pulse are given greater importance over echoes outside this range (given that that that echo range is associated with better data)
 
 **b) One gains access to multi-echo independent component analysis based denoising**
+
 Different tissue types are known to decay at different rates after an RF pulse - and because multiple measurements are taken in ME acquisitions, we can track decay rates between areas (typically, voxels clustered together into independent components - groups of voxels which behave similarly across the timeseries). Based on known decay rates and the decay rates observed, we can then infer probabilistically whether the voxel groups we are looking at are BOLD-like ('signal') or a nuisance and thus not relevant for analyses. tedana can achieve this as well.
 
 tedana works pretty well with fMRIPrep.
