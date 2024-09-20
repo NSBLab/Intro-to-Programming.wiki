@@ -22,6 +22,7 @@ These are guidelines and can be modified according to your sample. For instance,
 The motion parameters for multiband data is corrupted with respiratory frequencies as highlighted in [Power et al. (2019)](https://pubmed.ncbi.nlm.nih.gov/31344484/) and [Fair et al. (2020)](https://www.sciencedirect.com/science/article/pii/S1053811919309917).
 
 To filter out these respiratory frequencies a bandpass filter between 0.31hz-0.43hz, this can be implemented with the following script:
+```matlab
 function fd = mband_powerFD(mov, TR, head)
 % This function computes framewise displacement according to the Power
 % method. This code is edited for multiband data to filter out respiratory frequencies according to Fair et al.
@@ -75,6 +76,7 @@ delta_mov = [
 fd = sum(abs(delta_mov),2);
 
 end
+```
 
 ## Carpet Plots
 
