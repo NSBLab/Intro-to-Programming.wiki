@@ -103,13 +103,13 @@ td
 SAMPLE   SIZE | SINGLE BAND | SINGLE ECHO | PIPELINE
 -- | -- | -- | --
 Small (e.g. <100 subjects) | Yes | Yes | fMRIPrep + ICA-AROMA + Friston24R + WMSR +CSFSR +GMSR +   Physiological Noise Filtering
-  |   | No | fMRIPrep + tedana + Friston24R + WMSR +CSFSR +GMSR +   Physiological Noise Filtering
-  | No | Yes | fMRIPrep (STC off) + ICA-AROMA + Friston24R + WMSR +CSFSR   +GMSR + Physiological Noise Filtering
-  |   | No | fMRIPrep (STC off) + tedana + Friston24R + WMSR +CSFSR +GMSR+   Physiological Noise Filtering
-Large (e.g. >100 subjects) | Yes | Yes | fMRIPrep + ICA-FIX + Friston24R + WMSR +CSFSR +GMSR +   Physiological Noise Filtering
-  |   | No | fMRIPrep + tedana + Friston24R + WMSR +CSFSR +GMSR +   Physiological Noise Filtering
-  | No | Yes | fMRIPrep (STC off) + ICA-FIX + Friston24R + WMSR +CSFSR +GMSR   + Physiological Noise Filtering
-  |   | No | fMRIPrep (STC off) + tedana + Friston24R + WMSR +CSFSR +GMSR+   Physiological Noise Filtering
+  |   | No | fMRIPrep + tedana + Friston24R + WMSR +CSFSR +GMSR +   Physiological Noise Filtering + bandpass filtering
+  | No | Yes | fMRIPrep (STC off) + ICA-AROMA + Friston24R + WMSR +CSFSR   +GMSR + Physiological Noise Filtering + bandpass filtering
+  |   | No | fMRIPrep (STC off) + tedana + Friston24R + WMSR +CSFSR +GMSR+   Physiological Noise Filtering + bandpass filtering
+Large (e.g. >100 subjects) | Yes | Yes | fMRIPrep + ICA-FIX + Friston24R + WMSR +CSFSR +GMSR +   Physiological Noise Filtering + bandpass filtering
+  |   | No | fMRIPrep + tedana + Friston24R + WMSR +CSFSR +GMSR +   Physiological Noise Filtering + bandpass filtering
+  | No | Yes | fMRIPrep (STC off) + ICA-FIX + Friston24R + WMSR +CSFSR +GMSR   + Physiological Noise Filtering + bandpass filtering
+  |   | No | fMRIPrep (STC off) + tedana + Friston24R + WMSR +CSFSR +GMSR+   Physiological Noise Filtering + bandpass filtering
 
 
 
@@ -216,31 +216,16 @@ fslmeants -i $input_file_aroma -m ${gm_probability_map} -o ${confounds_output}/s
 6) Merge the Friston 24 motion parameter vectors (3 translation params, 3 rotation params, each with derivatives, powers, and power derivatives) from the fMRIPrep Confounds `.tsv` file with the raw, derivative and power derivative WM/CSF/GM timeseries vectors. Perform regression on the NON smoothed ICA denoised image e.g. using fsl_regfilt (NOTE - other methods of regression are available - e.g. clean_img and signal_clean in python - these tend to result in images that look nothing like an fMRI image! Myself and others prefer fsl for this reason).
 
 
-NOW, we can move on to filtering to remove physiological noise - which tends to be between .2 - .5 Hz. Below is an example in Python.
+NOW, the final step is to filter out frequencies associated with non-neuronal signal. 
 
-```
-fmri_img_masked = nilearn.masking.apply_mask(fmri_img, wholebrain_mask, dtype='f', smoothing_fwhm=None, ensure_finite=True)
-#The above masking will create a 2D mat with voxels as cols and time points as rows. So we need to transpose the matrix
-fmri_img_masked = np.transpose(fmri_img_masked)
-print('fMRI shape: voxels by time')
-print(np.shape(fmri_img_masked))
+to do this you do a bandpass filter between the frequencies you want to filter out. This can be done with a script found at massive under the location "~/kg98_scratch/Kane/fmri_code/bandpass_filter.m"
+this script can be called from bash with the following inputs.
 
-# Big shout out to Kane here
-freq = np.array([0.2, 0.5]) #Frequencies for phys noise
-nyq = (1 / tr)/2 # Nyquist frequency
-Wn = freq / nyq  # Cutoff frequencies
-order = 10  # Filter order
+matlab -nodisplay -r "bandpass_filter('$functional_file_loc', '"$functional_file', '$brain_mask', '$TR', '$lp_hz', '$hp_hz'); exit;"
 
-# Construct Butterworth filter
-B, A = butter(order, Wn, btype='bandstop')
+lp_hz is often set to 0.008, while hp_hz is set to 0.08.
 
-# Apply the filter
-filtered_voxel_by_time = filtfilt(B, A, fmri_img_masked)
-print('Filtered fMRI shape: voxels by time')
-print(np.shape(filtered_voxel_by_time))
-```
-
-This method of filtering is particularly important if the data is multiband with a TR <1sec - incredibly fast acquisition sequences are associated with increased amounts of physiological noise due to the faster sampling. 
+Congratulations ! You're all done.
 
 
 **The last step is fMRI QC. Please refer to the fMRI QC wiki page for more details.**
