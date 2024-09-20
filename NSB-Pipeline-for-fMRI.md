@@ -102,7 +102,7 @@ td
 
 SAMPLE   SIZE | SINGLE BAND | SINGLE ECHO | PIPELINE
 -- | -- | -- | --
-Small (e.g. <100 subjects) | Yes | Yes | fMRIPrep + ICA-AROMA + Friston24R + WMSR +CSFSR +GMSR +   Physiological Noise Filtering
+Small (e.g. <100 subjects) | Yes | Yes | fMRIPrep + ICA-AROMA + Friston24R + WMSR +CSFSR +GMSR +   Physiological Noise Filtering + bandpass filtering
   |   | No | fMRIPrep + tedana + Friston24R + WMSR +CSFSR +GMSR +   Physiological Noise Filtering + bandpass filtering
   | No | Yes | fMRIPrep (STC off) + ICA-AROMA + Friston24R + WMSR +CSFSR   +GMSR + Physiological Noise Filtering + bandpass filtering
   |   | No | fMRIPrep (STC off) + tedana + Friston24R + WMSR +CSFSR +GMSR+   Physiological Noise Filtering + bandpass filtering
