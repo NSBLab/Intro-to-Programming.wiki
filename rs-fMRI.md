@@ -77,6 +77,7 @@ fd = sum(abs(delta_mov),2);
 
 end
 ```
+Note that Power also suggests downsampling the motion parameters to account for the low TR of multiband data, but this isn't a widely applied step and so we are leaving this out for now until further research on this is conducted.
 
 ## Carpet Plots
 
