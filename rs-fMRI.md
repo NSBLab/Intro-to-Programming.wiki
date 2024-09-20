@@ -19,6 +19,63 @@ These are guidelines and can be modified according to your sample. For instance,
 
 ### Calculating FD for multiband data
 
+The motion parameters for multiband data is corrupted with respiratory frequencies as highlighted in [Power et al. (2019)](https://pubmed.ncbi.nlm.nih.gov/31344484/) and [Fair et al. (2020)](https://www.sciencedirect.com/science/article/pii/S1053811919309917).
+
+To filter out these respiratory frequencies a bandpass filter between 0.31hz-0.43hz, this can be implemented with the following script:
+function fd = mband_powerFD(mov, TR, head)
+% This function computes framewise displacement according to the Power
+% method. This code is edited for multiband data to filter out respiratory frequencies according to Fair et al.
+% 2020. Movement parameters can be taken from mcflirts .par output
+
+% This script is adapted from GetFDPower.m (Linden Parkes, Alex Fornito.
+% Brain & Mental Health Laboratory, 2016) and GetFDJenk_multiband.m (Linden
+% Parkes, Tribikram Thapa, Ben Fulcher & Alex Fornito, 2020).
+
+% Updated script:
+% Kane Pavlovich, & Alex Fornito, 2022.
+
+% INPUTS
+% ------
+% mov - an N x 6 matrix containing 6 movement parameters and where
+% N = length of the time series.
+% TR - TR of scan in seconds
+% head - head radius (in mm). Default = 50mm
+%
+% -------
+% OUTPUTS
+% -------
+% fd - N-1 length vector representing the total framewise
+% displacement. There will be k zeros at the start of the
+% vector.
+
+if nargin < 3
+    head=50;
+
+% convert degrees to radians to mm
+mov(:,4:6) = head*pi/180*mov(:,4:6);
+
+% % Filter out respiratory frequencies based on Fair et al. 2020
+stopband=[0.31 0.41];
+nyq = (1/TR)/2; % nyquist
+Wn = stopband/nyq; % cutoff frequencies
+order = 10; % controls steepness of filter roll-off. Set to same value as in Power et al.2019
+[B, A] = butter(order,Wn,'stop'); % construct filter
+
+% detrend and filter motion parameters
+mov = detrend(mov,'linear'); % HCP already detrended so no need.
+mov = filtfilt(B, A, mov);
+
+% differentiate movement parameters
+delta_mov = [
+            zeros(1,size(mov,2));
+		    diff(mov);
+			];
+
+% compute total framewise displacement
+fd = sum(abs(delta_mov),2);
+
+end
+
 ## Carpet Plots
 
 Carpet plots are becoming an increasingly popular way to visualize subject-level fMRI scan quality. The plot visualizes a matrix of color-coded signal intensities, in which rows represent voxels and columns represent time. The order in which these voxels are displayed has a major effect on the visual interpretation of carpet plots. Please see these two papers for more details:
