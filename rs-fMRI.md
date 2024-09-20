@@ -17,7 +17,7 @@ where d denotes translation distances {x,y,z}, and r denotes rotation angles {α
 
 These are guidelines and can be modified according to your sample. For instance, if you are working in a very high head motion sample, such as in paediatric populations, you may want to be more lenient so you don't have to exclude a large number of scans.
 
-NOTE: If you are using multi-band data, you will need to downsample the FD timeseries if you want to directly apply the criteria above. [Here](https://github.com/BMHLab/fMRI_qc/blob/main/Linden_motion_exclude.m) is some MatLab code that does that. Make sure to add the `GetTMat.m`, `GetFDJenk_multiband.m`, and `GetSpikeRegressor.m` to your path.
+# Calculating FD for multiband data
 
 ## Carpet Plots
 
