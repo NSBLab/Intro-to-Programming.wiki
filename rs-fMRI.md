@@ -17,7 +17,7 @@ where d denotes translation distances {x,y,z}, and r denotes rotation angles {α
 
 These are guidelines and can be modified according to your sample. For instance, if you are working in a very high head motion sample, such as in paediatric populations, you may want to be more lenient so you don't have to exclude a large number of scans.
 
-# Calculating FD for multiband data
+### Calculating FD for multiband data
 
 ## Carpet Plots
 
