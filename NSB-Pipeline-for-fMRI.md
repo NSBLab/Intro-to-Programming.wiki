@@ -218,13 +218,53 @@ fslmeants -i $input_file_aroma -m ${gm_probability_map} -o ${confounds_output}/s
 
 NOW, the final step is to filter out frequencies associated with non-neuronal signal. 
 
-to do this you do a bandpass filter between the frequencies you want to filter out. This can be done with a script found at massive under the location "~/kg98_scratch/Kane/fmri_code/bandpass_filter.m"
-this script can be called from bash with the following inputs.
+to do this you do a bandpass filter between the frequencies you want to filter out. This can be done with the following script with the following inputs.
 
 matlab -nodisplay -r "bandpass_filter('$functional_file_loc', '"$functional_file', '$brain_mask', '$TR', '$lp_hz', '$hp_hz'); exit;"
 
 lp_hz is often set to 0.008, while hp_hz is set to 0.08.
+note that it requires the [image processing toolbox](https://au.mathworks.com/help/images/index.html?s_tid=CRUX_lftnav)
+and [Rest_Idealfilter](https://github.com/Chaogan-Yan/REST/blob/master/rest_IdealFilter.m)
+```matlab
+function bandpass_filter(func_folder, file_name, brain_mask, TR, lp, hp)
+% This function bandpass filters a 4D niftiimage, needs a brain mask 3D
+% file so that only brain voxels are filtered.
+TR=str2double(TR);
+lp=str2double(lp);
+hp=str2double(hp);
 
+to_load=append(func_folder,'/',file_name);
+data=niftiread(to_load);
+mask=niftiread(brain_mask);
+
+% Keep only brain voxels for filtering
+mask=reshape(mask,[],1);
+mask=logical(mask);
+
+dim=size(data);
+data=reshape(data,[],dim(4));
+data=data';
+numVoxels=size(data,2);
+time=size(data,1);
+data=data(:,mask);
+
+[filtered_dat] = rest_IdealFilter(data,TR,[lp hp]);
+
+% Put filtered brain back into full image and reshape back to 4D
+data_out=zeros(time,numVoxels);
+data_out(:,mask)=filtered_dat;
+data_out=data_out';
+data_out=reshape(data_out,dim);
+data_out=single(data_out);
+
+name_out=extractBefore(file_name,".");
+name_out=[name_out,'_bpass.nii'];
+file_out=string([func_folder,'/',name_out]);
+niftiwrite(data_out,file_out)
+gzip([func_folder,'/',name_out]);
+delete([func_folder,'/',name_out]);
+end
+```
 Congratulations ! You're all done.
 
 
