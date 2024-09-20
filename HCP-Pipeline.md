@@ -16,7 +16,9 @@
 
    * It registers structural images to MNI152 space usinf FLIRT and FNIRT - non-linear imaging registration tool
 
-   * It coregisters fMRIs to individual's T1w in native and MNI152 space
+   * It coregisters fMRIs to individual's T1w in native and MNI152 (nonlinear asymmetric template)
+
+   * It intensity normalises the fMRI data to the value of 1000
 
    * Denoises images with FSL-FIX
 
