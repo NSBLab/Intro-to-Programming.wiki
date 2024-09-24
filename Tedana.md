@@ -16,7 +16,7 @@ Different tissue types are known to decay at different rates after an RF pulse -
 tedana works pretty well with fMRIPrep.
 
 As of 19/09/24, one should run fMRIPrep with the --me-output-echos argument such that all echos are preprocessed individually (however, some operations, such as head motion correction, will be estimated using the first echo only, and then applied to all subsequent echos)
-I tend to run my analyses by executing .py docs from the command line in bash. All one needs to do is run _import argparse_ and _from tedana import workflows_ in the .py doc - and import any other desired libraries (e.g. _import os_ to make directories), and then run tedana like so:
+I tend to run my analyses by executing .py docs from the command line in bash. All one needs to do is run `import argparse` and from `tedana import workflows` in the .py doc - and import any other desired libraries (e.g. `import os` to make directories), and then run tedana like so:
 
 ```
 parser = argparse.ArgumentParser()
