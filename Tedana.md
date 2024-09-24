@@ -3,7 +3,7 @@
 **tedana is a PYTHON BASED package used for preprocessing multi-echo (ME) fMRI data.**
 Multi-echo data acquisitions involve collecting multiple measurements per radio-frequency (RF) pulse (hence the term - multi-echo). Most fMRI acquisitions involve only one 'snapshot' per RF pulse (hence single-echo)
 
-There are two main benefits of ME acquisitions - both of which can be achieved using tedana.
+There are two main benefits of ME acquisitions - both of which can be leveraged using tedana.
 
 **a) Data across echoes can be combined to create an 'optimum-combination' in which signal drop-out is minimised and signal is maximised**
 
