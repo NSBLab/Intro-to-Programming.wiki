@@ -4,7 +4,7 @@
 
 `lavaan` is wonderful because it is free. It has a massive user base - and there is an open Google conversations group free to access and post to. Developers consistently engage with users there for free advice.
 
-At NSB, many of us prefer `lavaan` over MPlus - particularly for more basic models. However, one cannot run person-centred dimension reduction (or mixture modelling) in `lavaan` - one would have to move to MPlus for this.
+At NSB, many of us prefer `lavaan` over MPlus - particularly for more basic models. However, one cannot run person-centred dimension reduction (or mixture modelling) in `lavaan` - one would have to move to MPlus for this (or look around for other packages!)
 
 If you are working mostly in R anyway, I would typically suggest `lavaan` over MPlus. For people more familiar with coding especially, `lavaan` is typically much more intuitive.
 
