@@ -22,7 +22,7 @@ There are few trainning sets available in the FIX directory, but these are based
 This should open a window that looks like this 
 ![melodic_temp](https://github.com/user-attachments/assets/5965e0d0-fa12-4a24-91d4-78d8f5bcc6fb)
 
-The red box shows your component on the brain, the green box shows its time-series, and the blue box shows its power spectra. You will use these features to dcide how to label them. You can click on the items in the yellow box to change views of the brain. The purple box has a list of all of the components and their labels, you can see a different component by going clicking on them and you can add a label by double clicking on the white box of each component. When you do that a list of potential labels will appear, as shown in the image below. You can labels the as signal, unclassified noise, or a specific type of noise, but don't worry too much about identifying which type of noise your components are, just labelling them as either signal or unclassified noise is enough! 
+The red box shows your component on the brain, the green box shows its time-series, and the blue box shows its power spectra. You will use these features to decide how to label them. You can click on the items in the yellow box to change views of the brain. The purple box has a list of all of the components and their labels, you can see a different component by going clicking on them and you can add a label by double clicking on the white box of each component. When you do that a list of potential labels will appear, as shown in the image below. You can labels the as signal, unclassified noise, or a specific type of noise, but don't worry too much about identifying which type of noise your components are, just labelling them as either signal or unclassified noise is enough! 
 
 There are a few resources you can use to help label these components. Here are two paper with some examples: [Griffanti et. al.](https://pubmed.ncbi.nlm.nih.gov/24657355/) and [Salimi-Khorshidi et. al.](https://pubmed.ncbi.nlm.nih.gov/24389422/). But there are lots of tutorials and other papers available. Here we outline a couple of examples and what to look for.
 
@@ -96,4 +96,4 @@ Run the following commands in terminal:
 
 ### 5th step: Quality control:
 
-Check the LOO results for false positives and false negative rates and manually check yor labels. You can do that through fsleyes, as shown above, or by ooking at the html reports genrated.
+Check the LOO results for false positives and false negative rates and manually check yor labels. You can do that through fsleyes, as shown above, or by looking at the html reports generated.
