@@ -43,6 +43,14 @@ There are a few resources you can use to help label these components. Here are t
 ![Screenshot 2024-09-13 144454](https://github.com/user-attachments/assets/c1b4b74f-99e5-4340-b59f-6451796b871a)
 ![Screenshot 2024-09-13 145441](https://github.com/user-attachments/assets/1795819d-4c6a-45c6-a1f8-9ea333864077)
 
+* Here are some examples of signal structures commonly seen in the data. Note that they often map onto known networks, such as visual and DMN.
+
+![Screenshot 2025-02-04 093953](https://github.com/user-attachments/assets/d4f358e9-b252-4724-8524-05051337003a)
+![Screenshot 2025-02-04 094127](https://github.com/user-attachments/assets/c90b79b9-3c66-4473-97cb-2cdd1326a105)
+![Screenshot 2025-02-04 094351](https://github.com/user-attachments/assets/7ec04a0a-b196-45bd-a3a8-6c1ff90ec0f6)
+![Screenshot 2025-02-04 100418](https://github.com/user-attachments/assets/7b5f379a-d18f-4265-bc09-e97fce06431a)
+
+
 **Signs that something is noise:**
 
 * Ring-like activity around the head
