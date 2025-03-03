@@ -14,6 +14,17 @@ This note provides details on the basic principles and key aspects of analysis i
 
 
 # Limitations of dMRI and tractography
+
+
+| Author | Paper |
+| :----: | :---: |
+| Jones | [Limitations of DTI](https://www.sciencedirect.com/science/article/abs/pii/S1053811912007306) | |
+| Thomas | [Accuracy of DTI](www.pnas.org/cgi/doi/10.1073/pnas.1405672111) |
+| Calabrese | [Tracer vs dMRI](https://pubmed.ncbi.nlm.nih.gov/26048951/) |
+| Reveley | [Problems with DTI](www.pnas.org/cgi/doi/10.1073/pnas.1418198112) |
+
+
+
 - [Jones, Limitations of DTI](https://www.sciencedirect.com/science/article/abs/pii/S1053811912007306)
 - [Thomas, Accuracy of DTI](www.pnas.org/cgi/doi/10.1073/pnas.1405672111)
 - [Calabrese, Tracer vs dMRI](https://pubmed.ncbi.nlm.nih.gov/26048951/)
