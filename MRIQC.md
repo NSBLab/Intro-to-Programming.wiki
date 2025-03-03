@@ -33,3 +33,6 @@ The MRIQC documentation has examples of how to run their pipeline for BIDS-organ
 > After the extraction of IQMs in all the images of our sample, a group report is generated. The group report shows a scatter plot for each of the IQMs, so it is particularly easy to identify the cases that are outliers for each metric. The plots are interactive, such that clicking on any particular sample opens the corresponding individual report of that case. Examples of group and individual reports for the ABIDE dataset are available online at mriqc.org.
 >
 > -- [MRIQC Documentation](https://mriqc.readthedocs.io/en/latest/measures.html)
+
+### Extra references
+ [Here](https://www.frontiersin.org/journals/neuroimaging/articles/10.3389/fnimg.2022.1073734/full) is a review on doing QC with fMRIprep and MRIQC
