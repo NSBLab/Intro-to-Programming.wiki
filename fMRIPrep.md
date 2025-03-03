@@ -1,5 +1,7 @@
 # fMRIPrep
-fMRIPrep is a powerful, freely available fMRI preprocessing pipeline.
+fMRIPrep is a powerful, freely available fMRI preprocessing pipeline. It performs basic processing steps (e.g., co-registration, normalisation, unwarping, noise component extraction, etc). These steps can be implemented by choosing flags available [here](https://fmriprep.org/en/stable/usage.html). 
+
+Basically, fMRIPrep allows you to take your raw dataset to a point where it is ready for statistical analysis or further neural and noise signal separation. And one reason why we've chosen to use a toolbox like fMRIPrep is to ensure reproducibility and allow replicability in our analysis. These issues are specifically highlighted in a [study](https://www.nature.com/articles/s41586-020-2314-9) where 70 independent teams differed in their analytical workflow and results despite working with the same dataset and hypothesis. 
 
 You can activate it on _MASSIVE_ by calling `module load fmriprep`
 
@@ -15,7 +17,18 @@ You will need some BOLD data, and ideally some T1 data to register the bold data
 
 fMRIPrep is always being updated. I highly recommend consulting the “What’s new” documentation to ensure that you are using the most up to date version prior to analyses: [https://fmriprep.org/en/stable/changes.html](https://fmriprep.org/en/stable/changes.html). 
 
-Checking the output:
+#### fMRIprep on anatomical data:
+* All T1w images are conformed to RAS orientation and a common voxel sizze. In case of multiple T1w images, all of them are mergged and averaged to a single reference template using FreeSurfer's mri_robust_template
+* The T1w reference image is skull-stripped usin Nipype implementation of antsBrainExtraction
+* The T1w reference image is N4bias feild corrected for intensity non-uniformity (INU)
+* Brain extraction is performed on the T1w reference image, and a brian mask is created uning ANTs
+* Brain tissue segmentation into GM, WM, and CFL using FSL fast
+* Surface reconstruction (T2w is used if available) using FreeSurfer
+* Non-linear spatial normalization of T1w images to brain atlas/standard spaces (e.g., MNI) using ANTsRegistration
+
+
+
+### Checking the output:
 
 The good thing about fMRIPrep is that it will spit out an intuitive .html doc for your subjects following analyses. You should comb through these documents to ensure that there is nothing out of the ordinary. You should check that, in general, there are not any obvious discrepancies or errors in the:
 - Brain mask and brain tissue segmentation of the T1w: just make sure the lines are in general tracing things correctly without going into the skull or space outside the head
@@ -32,3 +45,11 @@ If you get stuck, it is definitely worth checking out NeuroStars and Github - th
 
 And also have a look at [Nibabies](https://nibabies.readthedocs.io/en/latest/usage.html): fMRIprep for infant imaging data.
 
+### Extra resources 
+ https://fmriprep.org/en/stable/workflows.html 
+
+ https://github.com/poldracklab/fmriprep
+
+ https://www.youtube.com/watch?v=J0npRWV2zTY
+
+ https://fmriprep.readthedocs.io/en/stable/usage.html 
