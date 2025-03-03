@@ -1,0 +1,12 @@
+- [[MRI Physics, BIDS, DICOM, and data formats]]
+- [[Introduction to Diffusion MRI]]
+- [[Introduction to Functional MRI]]
+- [[Measuring functional and effective connectivity]]
+- [[Connectomics, graph theory, and complexity]]
+- [[Introduction to Psychopathology]]
+- [[Introduction to Genetics and Bioinformatics]]
+
+- [[Neuroscience fundamentals]]
+- [[Reproducible Science]]
+- [[Connectomics, graph theory, and complexity]]
+- [[Statistical and Mathematical Tidbits]]
