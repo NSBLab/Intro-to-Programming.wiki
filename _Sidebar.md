@@ -13,6 +13,7 @@
 	- 2.5 [[git and GitHub]]
 	- 2.6 [[SLURM and Job Submission]]
 - 3.0 Neuroimaging Tools and Packages
+	- 3.0.1 [[Introduction to Neuroimaging]]
 	- 3.1 [[BIDS]]
 	- 3.2 [[FreeSurfer]]
 		- 3.2.1 [[Qdec]]
