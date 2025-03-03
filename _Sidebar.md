@@ -15,6 +15,7 @@
 - 3.0 Neuroimaging Tools and Packages
 	- 3.1 [[BIDS]]
 	- 3.2 [[FreeSurfer]]
+		- 3.2.1 [[Qdec]]
 	- 3.3 [[FSL]]
 		- 3.3.1 [[ICA-FIX]]
 	- 3.4 [[Connectome Workbench/wb_command]]
