@@ -26,11 +26,28 @@ fMRIPrep is always being updated. I highly recommend consulting the “What’s 
 * Surface reconstruction (T2w is used if available) using FreeSurfer
 * Non-linear spatial normalization of T1w images to brain atlas/standard spaces (e.g., MNI) using ANTsRegistration
 
-
+#### fMRIprep on functional data:
+* Reference image: single-band reference ('sbref') image associated with the BOLD series is used if available. Otherwise, an average of dummy scans or a median of motion corrected subset of volumes is used. If multi-echo data is supplied, a T2^ driven corregistration is used. Here TEDANA T2* workflow is used to generate an adaptive T2* map and optimally weighed combination of supplied echo times. This optimally combined echoes is used in all the preprocessing steps.
+* Brain mask: Reference image is used to create a brain mask for BOLD signal in native space (i.e. subject's space).
+* Head motion correction: FSL mcflirt used to exstimate head motion using brain mask
+* Slice timing corection: ADNI 3dTShift is used to realign slices to the middle of each TR
+* Susceptibility distortion correction:
+    * GRE-seq using Nipype
+    * Reverse PE: AFNI's 3DQwarp
+    * Fieldmap-less correction
+* A new preprocessed image is generated in native space following, HMC, STC, and SDC (if performed) for a one-shot interpolation using Lanczos kernel
+* EPI to T1w registration: FreeSurfer's BBR register using to align the BOLD reference image of each run to T1w reference image (native space) or increase of multi-echo data, the <--t2s-coreg> flag enables the use of a T2* map instead of the BOLD reference image
+* EPI to standard space: pre-processed images from above re tranformed to a standard space (e.g., MNI) and fsaverage (if FreeSurfer is enabled)
+* Confounds estimation: noise components, motion parameters, and global signals are estimated from the preprocessed image
+* Denoising can be performed with ICA-AROMA
 
 ### Checking the output:
 
-The good thing about fMRIPrep is that it will spit out an intuitive .html doc for your subjects following analyses. You should comb through these documents to ensure that there is nothing out of the ordinary. You should check that, in general, there are not any obvious discrepancies or errors in the:
+Here is an example of what the output structure:
+
+![Screenshot 2025-03-04 142102](https://github.com/user-attachments/assets/a09e0cbd-d124-4cca-8ddb-7be12c810deb)
+
+The good thing about fMRIPrep is that it will spit out an intuitive .html doc for your subjects following analyses (located at fmriprep/derivatives/fmriprep). You should comb through these documents to ensure that there is nothing out of the ordinary. You should check that, in general, there are not any obvious discrepancies or errors in the:
 - Brain mask and brain tissue segmentation of the T1w: just make sure the lines are in general tracing things correctly without going into the skull or space outside the head
 - Spatial normalisation of the T1w ref to MNI: just make sure that the images are well aligned in the same space (hover your mouse over the image and it will toggle)
 - Surface recon: just make sure the lines are in general tracing things correctly without going into the skull or space outside the head
@@ -43,9 +60,9 @@ Finally, scroll to the bottom of the document - and make sure that there are no 
 
 If you get stuck, it is definitely worth checking out NeuroStars and Github - there may be existing forums which can point you in the right direction.
 
-And also have a look at [Nibabies](https://nibabies.readthedocs.io/en/latest/usage.html): fMRIprep for infant imaging data.
-
 ### Extra resources 
+ Have a look at [Nibabies](https://nibabies.readthedocs.io/en/latest/usage.html): fMRIprep for infant imaging data.
+
  https://fmriprep.org/en/stable/workflows.html 
 
  https://github.com/poldracklab/fmriprep
@@ -53,3 +70,5 @@ And also have a look at [Nibabies](https://nibabies.readthedocs.io/en/latest/usa
  https://www.youtube.com/watch?v=J0npRWV2zTY
 
  https://fmriprep.readthedocs.io/en/stable/usage.html 
+
+ https://neurostars.org/t/combining-fmriprep-with-me-ica-from-tedana/3710/8
