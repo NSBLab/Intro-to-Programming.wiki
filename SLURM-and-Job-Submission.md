@@ -6,10 +6,12 @@ Sometimes, you might have a particular command or shell script that you want to 
 
 # Basic use
 
-The command ‘sbatch <your_job.sh>’ will submit the script titled <your_job.sh> as a batch job to SLURM. The command ‘squeue --user $USER’ will display the current job queue with the status of your running and pending jobs. 
+Have a look at [this tutorial] to see some examples of what SLURM scripts look like, and how they differ from `(ba)sh` scripts. 
+
+The command `sbatch <your_job.sh>` will submit the script titled `<your_job.sh>` as a batch job to SLURM. The command `squeue --user $USER` will display the current job queue with the status of your running and pending jobs. 
 [A basic introduction and list of SLURM commands can be found here.](https://slurm.schedmd.com/quickstart.html)
 
-Providing certain arguments within your job script can also help SLURM allocate the job. These should be placed at the start of the shell script as ‘#SBATCH --[argument]’. [A full list of SBATCH options can be found here](https://slurm.schedmd.com/sbatch.html), but below are a few common ones:
+Providing certain arguments within your job script can also help SLURM allocate the job. These should be placed at the start of the shell script as `#SBATCH --[argument]`. [A full list of SBATCH options can be found here](https://slurm.schedmd.com/sbatch.html), but below are a few common ones:
 
 #SBATCH --account=
 
