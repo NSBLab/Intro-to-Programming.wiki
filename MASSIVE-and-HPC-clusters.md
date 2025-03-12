@@ -15,9 +15,9 @@ The [Strudel web client](https://m3-desktop.erc.monash.edu/login) is the simples
 
 1. Go to https://m3-desktop.erc.monash.edu/login
 
-![MASSIVE1](images/Picture1.png)
+![Login options: M3 with AAF login, M3](images/strudel_login.png)
 
-2. Select "M3 wth AAF login" and click Login
+2. Select "M3 with AAF login" and click Login
 3. Sign in via AAF and use your regular Monash credentials
 4. Click Desktop on the left
 
