@@ -7,6 +7,7 @@ MASSIVE is a cloud computing solution. This means that we connect to MASSIVE and
 
 ## Getting Started with MASSIVE
 
+
 You should read the [guidelines](https://docs.massive.org.au/M3/requesting-an-account.html) and talk to Chao about creating a MASSIVE account. 
 
 The [Strudel web client](https://m3-desktop.erc.monash.edu/login) is the simplest method of opening a desktop and what we recommend for beginners. 
@@ -15,7 +16,7 @@ The [Strudel web client](https://m3-desktop.erc.monash.edu/login) is the simples
 
 1. Go to https://m3-desktop.erc.monash.edu/login
 
-![Login options: M3 with AAF login, M3](images/strudel_login.png)
+![Login options: M3 with AAF login, M3](https://github.com/user-attachments/assets/5132aaca-218a-4d42-96a4-5a99bd74f45a)
 
 2. Select "M3 with AAF login" and click Login
 3. Sign in via AAF and use your regular Monash credentials
