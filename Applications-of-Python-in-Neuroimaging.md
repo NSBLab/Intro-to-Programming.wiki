@@ -4,9 +4,9 @@
 
 [Review this beginner's introduction to MRI in Python](https://carpentries-incubator.github.io/SDC-BIDS-IntroMRI/). Specifically, you should complete:
 
-* Section 3: [Anatomy of a NIfTI](https://carpentries-incubator.github.io/SDC-BIDS-IntroMRI/anatomy-of-nifti/index.html)
+* Section 3: [Anatomy of a NIfTI](https://carpentries-incubator.github.io/SDC-BIDS-IntroMRI/anatomy-of-nifti.html)
 
-* Section 5: [Exploring open MRI datasets](https://carpentries-incubator.github.io/SDC-BIDS-IntroMRI/open-mri-datasets/index.html)
+* Section 5: [Exploring open MRI datasets](https://carpentries-incubator.github.io/SDC-BIDS-IntroMRI/open-mri-datasets.html)
 
 The other sections can provide a general overview of basic programming and neuroimaging principles, but these two sections provide the best and most direct introduction to basic neuroimaging in Python.
 
