@@ -1,4 +1,5 @@
 - 0.0 [[NSB Programming Courses (in ALPHA)]]
+	- 0.1 [[Introduction to Neuroimaging]]
 - 1.0 [[Working on the Cluster]]
 	- 1.1 [[MASSIVE and HPC clusters]]
 	- 1.2 [[Linux and bash scripting]]
@@ -13,7 +14,6 @@
 	- 2.5 [[git and GitHub]]
 	- 2.6 [[SLURM and Job Submission]]
 - 3.0 Neuroimaging Tools and Packages
-	- 3.0.1 [[Introduction to Neuroimaging]]
 	- 3.1 [[BIDS]]
 	- 3.2 [[FreeSurfer]]
 		- 3.2.1 [[Qdec]]
