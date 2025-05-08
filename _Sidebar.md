@@ -1,4 +1,4 @@
-- 0.0 [[Homepage]]
+- 0.0 [[]]
 	- 0.1 [[Neuroscience fundamentals]]
 	- 0.2 [[Reproducible Science]]
 	- 0.3 [[MRI Physics, BIDS, DICOM, and data formats]]
