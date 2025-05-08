@@ -46,7 +46,7 @@ The easiest way to use git and GitHub are through the terminal. However, GitHub 
 ## Typical Workflow
 A reminder for some of the keys commands that you will often use. Consider using all of theses commands, in this order: 
 ```
-git push
+git pull
 git status
 git add .
 git commit -m "YOUR MESSAGE HERE"
