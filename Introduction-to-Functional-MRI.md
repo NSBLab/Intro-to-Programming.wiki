@@ -182,6 +182,7 @@ Global signal correction
 - [Saad et al., Brain Connectivity, 2012, Trouble at Rest: How Correlation Patterns and Group Differences Become Distorted After Global Signal Regression](https://doi.org/10.1089/brain.2012.0080)
 - [Saad et al., Brain Connectivity, 2013, Correcting Brain-Wide Correlation Differences in Resting-State FMRI](https://doi.org/10.1089/brain.2013.0156)
 - [Zhang & Northoff, Communications Biology, 2022, Beyond Noise to Function: Reframing the Global Brain Activity and Its Dynamic Topography](https://doi.org/10.1038/s42003-022-04297-6)
+- [Aquino et al., NeuroImage, 2020, Identifying and removing widespread signal deflections from fMRI data: Rethinking the global signal regression problem](https://www.sciencedirect.com/science/article/pii/S1053811920301014)
 
 Data-based physiological correction
 - [Bezhadi et al, NeuroImage 2007, A component based noise correction method (CompCor) for BOLD and perfusion based fMRI](http://dx.doi.org/10.1016/j.neuroimage.2007.04.042)
