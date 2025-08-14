@@ -208,3 +208,4 @@ Various comparisons of methods for addressing micro-movement problem
 - [Yan et al., NeuroImage, 2013, A Comprehensive Assessment of Regional Variation in the Impact of Head Micromovements on Functional Connectomics](https://doi.org/10.1016/j.neuroimage.2013.03.004)
 - [Ciric et al., NeuroImage, 2017, Benchmarking of Participant-Level Confound Regression Strategies for the Control of Motion Artifact in Studies of Functional Connectivity](https://doi.org/10.1016/j.neuroimage.2017.03.020)
 - [Parkes et al., NeuroImage, 2018, An Evaluation of the Efficacy, Reliability, and Sensitivity of Motion Correction Strategies for Resting-State Functional MRI](https://doi.org/10.1016/j.neuroimage.2017.12.073)
+- [Pavlovich et al., 2025, Imaging Neuroscience, The efficacy of resting-state fMRI denoising pipelines for motion correction and behavioural prediction ](https://direct.mit.edu/imag/article/doi/10.1162/IMAG.a.97/131866/The-efficacy-of-resting-state-fMRI-denoising)
