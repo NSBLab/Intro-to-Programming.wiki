@@ -75,3 +75,4 @@ You should be used to working with matrices, importing and exporting data, and v
 
 # Advanced Techniques
 - You'll find some more advanced techniques on the MathWorks help pages, e.g. [data importing and analysis](https://au.mathworks.com/help/matlab/data-import-and-analysis.html), [debugging and testing](https://au.mathworks.com/help/matlab/software-development.html).
+- A fantastic introduction to diverse aspects of computational neuroscience (including fMRI) from Mike Cohen [here](https://github.com/mikexcohen/EssentialsOfNeuroscienceWithMATLAB)
