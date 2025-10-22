@@ -47,3 +47,6 @@
 	- 6.2 [[NSB Pipeline for fMRI]]
 	- 6.3 [[NSB Pipeline for dMRI]]
 	- 6.4 [[Precision Phenotyping Guide]]
+- 7.0 Data management
+        - 7.1 [[Archiving]]
+        - 7.2 [[Backing up to external storage]]
