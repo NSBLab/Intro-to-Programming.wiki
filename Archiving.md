@@ -35,7 +35,7 @@ So, we add label, stats, surf with a slow compressor, to save space, then add mr
 
 To make a 7zip archive:
 
-- ~/kg98/Shared/archive_scripts/directory_7zz.job <foo> [level]
+    `~/kg98/Shared/archive_scripts/directory_7zz.job <foo> [level]`
 
 Level is the compression level for the slow lzma2 compressor, it can be 1 (fastest), 3, 5, 7, 9 (slowest). Anywhere from 1 to 7 is recommended, 9 is too slow.
 
