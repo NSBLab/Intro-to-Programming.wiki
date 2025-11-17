@@ -1,5 +1,3 @@
-**NOTE: This page is unfinished, see the Evernote page instead**
-
 Functional connectivity can be measured either during rest or during a task. During rest, things are fairly straightforward - provided that we have adequately controlled for physiological noise, head motion etc (see “fMRI fundamentals” note), we can measure it using e.g., a correlation of fMRI signals.
 
 During task its a little more complex. Typically we want to isolate the aspect of functional connectivity that is task-dependent. This can be done in different ways. This note outlines some of the issue in measuring functional connectivity under different circumstances.
@@ -43,4 +41,40 @@ in Neuroimaging: A Synthesis](https://doi.org/10.1002/hbm.460020107)
 Connectivity Analysis Methods and
 Their Interpretational Pitfalls](https://doi.org/10.3389/fnsys.2015.00175)
 - [Basti *et al.* 2020 - Multi-dimensional connectivity: a conceptual and mathematical review](https://doi.org/10.1016/j.neuroimage.2020.117179)
-  - [Accompanying MATLAB code](https://github.com/RikHenson/MultivarCon)
+  - [Accompanying MATLAB toolbox](https://github.com/RikHenson/MultivarCon)
+
+# Measuring task-related FC
+
+### Psychophysiological interactions
+- [Friston *et al.* 1997 - Psychophysiological and Modulatory Interactions in Neuroimaging](https://doi.org/10.1006/nimg.1997.0291)
+- [Gitelman *et al.* 2003 - Modeling regional and psychophysiologic interactions in fMRI: the importance of hemodynamic deconvolution](https://doi.org/10.1016/s1053-8119(03)00058-2)
+- [Notes and resources from FSL team (zip download)](https://github.com/user-attachments/files/23575870/Archive.zip)
+- [McLaren *et al.* 2012 - A generalized form of context-dependent psychophysiological interactions (gPPI):
+A comparison to standard approaches](https://doi.org/10.1016/j.neuroimage.2012.03.068)
+- [Mumford Brain Stats video tutorial](https://youtu.be/L3iBhfEYEgE?si=uyw-8S2cq2CDptku)
+- [Cisler *et al.* 2014 - A comparison of statistical methods for detecting context-modulated functional connectivity connectivity in fMRI](https://doi.org/10.1016/j.neuroimage.2013.09.018)
+- [Fornito *et al.* 2012 - Competitive and cooperative dynamics of large-scale brain functional networks supporting recollection](https://doi.org/10.1073/pnas.1204185109)
+  - [Accompanying MATLAB toolbox](https://www.nitrc.org/projects/cppi_toolbox)
+
+### Beta series regression
+- [Rissman *et al.* 2004 - Measuring functional connectivity during distinct stages of a cognitive task](https://doi.org/10.1016/j.neuroimage.2004.06.035)
+- [Fornito *et al.* 2011 - General and Specific Functional Connectivity Disturbances in First-Episode Schizophrenia During Cognitive Control Performance](https://doi.org/10.1016/j.biopsych.2011.02.019)
+
+[Activity flow toolbox](https://colelab.github.io/ActflowToolbox/)
+
+# Effective connectivity
+Functional connectivity is a statistical dependence between recorded brain signals (e.g., BOLD). Effective connectivity is the **influence** that one **neuronal** system exerts over another. Influence is highlighted because we are talking about causal interaction. Neuronal is highlighted because we are no longer concerned with the measured signals - we aim to infer the causal structure of interactions at the neuronal level. To do this, we need some mapping from neural activity to the measure signal; e.g., from neuronal dynamics to BOLD.
+
+Dynamic causal modelling (DCM) is the best-developed framework for measuring effective connectivity. Below are some key articles. This is not an exhaustive list as DCM is currently not widely used in the lab (this will likely change in future), but this is a start anyway.
+
+### General considerations
+- [Karl Friston 2009 - Causal Modelling and Brain Connectivity in Functional Magnetic Resonance Imaging](https://doi.org/10.1371/journal.pbio.1000033)
+- [Friston *et al.* 2012 - Analysing connectivity with Granger causality and dynamic causal modelling](https://doi.org/10.1016/j.conb.2012.11.010)
+
+### Key methodological papers
+- [Friston *et al.* 2003 - Dynamic causal modelling](https://doi.org/10.1016/s1053-8119(03)00202-7)
+- [Stephan *et al.* 2010 - Ten simple rules for dynamic causal modeling](https://doi.org/10.1016/j.neuroimage.2009.11.015)
+- [Li *et al.* 2011 - Generalised filtering and stochastic DCM for fMRI](https://doi.org/10.1016/j.neuroimage.2011.01.085)
+- [Seghier and Friston 2013 - Network discovery with large DCMs](https://doi.org/10.1016/j.neuroimage.2012.12.005)
+- [Friston *et al.* 2011 - Network discovery with DCM](https://doi.org/10.1016/j.neuroimage.2010.12.039)
+- [Zeidman *et al.* 2019 - A guide to group effective connectivity analysis, part 1: First level analysis with DCM for fMRI](https://doi.org/10.1016/j.neuroimage.2019.06.031)
