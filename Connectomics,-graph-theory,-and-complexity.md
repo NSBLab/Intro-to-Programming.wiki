@@ -30,8 +30,19 @@ Graph theory is a branch of mathematics that can be used to understand connectom
 - [Network neuroscience](https://sfb936.net/online-course/)
 - [Information theory and self-organisation lectures (2020)](https://youtube.com/playlist?list=PLOfPLLxr5gsVLSlmzcMnsFANb-uWkArby&si=gp93BfTAVyTmoE68)
 - [Chaos lectures (2017)](https://youtube.com/playlist?list=PLIznpvQbZ-W75jgAuWzCMRT9xlPv8feiN&si=OTNFGuRbO8ozrQ-t)
-- [Network science textbook (2021)](https://www.networkatlas.eu/)
 - [Network diffusion (via the graph Laplacian) explainer (2021)](https://simonensemble.github.io/pluto_nbs/graph_diffusion_blog.jl.html)
-- [Active inference textbook (2022)](https://mitpress.mit.edu/9780262045353/active-inference/)
-  - [Walkthrough videos (2023)](https://youtube.com/playlist?list=PLNm0u2n1IwdrnPDKke26QaATAKc-L19xA&si=plmLSYrLa_FhKxSR)
 
+
+### Textbooks
+- [Fornito, Zalesky, Bullmore - Fundamentals of Brain Network Analysis (2016)](doi.org/10.1016/C2012-0-06036-X)
+- [Albert-László Barabási - Network Science (2015)](https://www.networksciencebook.com/)
+- [Mark Newman - Networks (2018)](https://global.oup.com/academic/product/networks-9780198805090?cc=au&lang=en&)
+- [Michele Coscia - The Atlas for the Aspiring Network Scientist (2025)](https://www.networkatlas.eu/)
+- [Parr, Pezzulo, Friston - Active Inference (2022)](https://mitpress.mit.edu/9780262045353/active-inference/)
+  - [Walkthrough videos (2023)](https://youtube.com/playlist?list=PLNm0u2n1IwdrnPDKke26QaATAKc-L19xA&si=plmLSYrLa_FhKxSR)
+- [Porter and Gleeson - Dynamical Systems on Networks (2016)](https://link.springer.com/book/10.1007/978-3-319-26641-1)
+- [Newman and Barabási - The Structure and Dynamics of Networks (2006)](https://www.jstor.org/stable/j.ctt7ssgv)
+- [Easley and Kleinberg - Networks, Crowds, and Markets (2010)](https://www.cambridge.org/core/books/networks-crowds-and-markets/A70C7855A3003FE1079C25F8397AF641)
+- [Wasserman and Faust - Social Network Analysis (1994)](https://www.cambridge.org/us/universitypress/subjects/sociology/sociology-general-interest/social-network-analysis-methods-and-applications?format=PB&isbn=9780521387071)
+- [Béla Bollobás - Random Graphs (2011)](doi.org/10.1017/CBO9780511814068)
+- [Eugene Izhikevich - Dynamical Systems in Neuroscience (2006)](doi.org/10.7551/mitpress/2526.001.0001)
