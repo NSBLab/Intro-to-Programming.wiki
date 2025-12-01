@@ -1,5 +1,3 @@
-NOTE: This page is unfinished, use the Evernote instead
-
 Graph theory is a branch of mathematics that can be used to understand connectomes. This note provides references on the basic principles of connectomics as well as graph theory.
 
 # Graph theory and network science
@@ -9,7 +7,7 @@ Graph theory is a branch of mathematics that can be used to understand connectom
 - [Interactive complexity explainer (2019)](https://complexityexplained.github.io/)
 - [Probabilistic graph models (Stanford 2023)](https://ermongroup.github.io/cs228-notes/)
 - [Chaos and nonlinear dynamics lectures (Steven Strogatz 2014)](https://youtube.com/playlist?list=PLbN57C5Zdl6j_qJA-pARJnKsmROzPnO9V&si=4jYj2jnSosnbmNPB)
-  - [Video series from based on Strogatz's book (2021)](https://youtu.be/bOpxQ7hGpmM?si=csVg_cYflEFEAVsf)
+  - [Video series summary (2021)](https://youtu.be/bOpxQ7hGpmM?si=csVg_cYflEFEAVsf)
 - [Principles of complex systems (2023)](https://pdodds.w3.uvm.edu/teaching/courses/2022-2023pocsverse/)
 - [History of complexity and network science video](https://videopress.com/v/oLdj0PQX)
 - [Dynamical systems in neuroscience video series (2021)](https://youtu.be/KnNQt1rN-M8?si=kouyDl-B0QHuqWQg)
@@ -35,6 +33,8 @@ Graph theory is a branch of mathematics that can be used to understand connectom
 - [Chaos lectures (2017)](https://youtube.com/playlist?list=PLIznpvQbZ-W75jgAuWzCMRT9xlPv8feiN&si=OTNFGuRbO8ozrQ-t)
 - [Network diffusion (via the graph Laplacian) explainer (2021)](https://simonensemble.github.io/pluto_nbs/graph_diffusion_blog.jl.html)
 - [MATLAB-based tutorial for analysing self-organising criticality (Ben Fulcher 2019)](https://github.com/PHYS3888/Tutorial_Criticality)
+- [List of network analysis resources](https://github.com/briatte/awesome-network-analysis)
+- [List of complexity resources](https://github.com/sellisd/awesome-complexity)
 
 
 ### Textbooks
@@ -50,19 +50,19 @@ Graph theory is a branch of mathematics that can be used to understand connectom
 - [Béla Bollobás - Random Graphs (2011)](doi.org/10.1017/CBO9780511814068)
 - [Eugene Izhikevich - Dynamical Systems in Neuroscience (2006)](doi.org/10.7551/mitpress/2526.001.0001)
 
-### General review articles
+### Review articles
 - [Mark Newman - The Structure and Function of Complex Networks (2003)](https://doi.org/10.1137/S003614450342480)
 - [Albert and Barabási - Statistical mechanics of complex networks (2002)](https://doi.org/10.1103/RevModPhys.74.47)
 - [Boccaletti _et al._ - Complex networks: Structure and dynamics (2006)](https://doi.org/10.1016/j.physrep.2005.10.009)
 - [Carter Butts - Revisiting the Foundations of Network Analysis (2009)](https://doi.org/10.1126/science.1171022)
 - [Barabási and Oltvai - Network biology: Understanding the cell's functional organization (2004)](https://doi.org/10.1038/nrg1272)
 
-### Reviews of modularity
+Modularity
 - [Mark Newman - Communities, modules and large-scale structure in networks (2012)](https://doi.org/10.1038/nphys2162)
 - [Santo Fortunato - Community detection in graphs (2009)](http://doi.org/10.1016/j.physrep.2009.11.002)
 - [Santo Fortunato - Community detection in networks: A user guide (2016)](https://doi.org/10.1016/j.physrep.2016.09.002)
 
-### Reviews of centrality
+Centrality
 - [Stephen Borgatti - Centrality and network flow (2005)](https://doi.org/10.1016/j.socnet.2004.11.008)
 - [Borgatti and Everett - A Graph-theoretic perspective on centrality (2006)](https://doi.org/10.1016/j.socnet.2005.11.005)
 
@@ -103,12 +103,33 @@ Resting-State Functional Connectivity (2016)](https://doi.org/10.1002/hbm.23229)
 
 [Guide for commonly used parcellations](https://www.lead-dbs.org/helpsupport/knowledge-base/atlasesresources/cortical-atlas-parcellations-mni-space/)
 
-# Software
+# Software 
+
 ### Analysis
-- [Brain Dynamics Toolbox](https://bdtoolbox.org/)
+- [Brain Connectivity Toolbox (MATLAB)](https://sites.google.com/site/bctnet)
+- [Network-Based Statistic (MATLAB)](https://www.nitrc.org/projects/nbs)
+- [39 community detection algorithms (Python)](https://doi.org/10.1007/s41109-019-0165-9)
+- [Graph-tool (Python)](https://graph-tool.skewed.de/)
+- [Brain Dynamics Toolbox (MATLAB)](https://bdtoolbox.org/)
   - [Tutorial (Ben Fulcher 2019)](https://github.com/PHYS3888/Tutorial_DynamicalSystems)
 - [MATLAB tutorial for analysing neuronal connectivity in _C. elegans_ (Ben Fulcher 2019)](https://github.com/PHYS3888/Tutorial_ComplexNetworks)
+- [TAPAS: Translational Algorithms for Psychiatry-Advancing Science (MATLAB, Python)](https://github.com/ComputationalPsychiatry)
+- [PyNets - machine learning with connectomes (Python)](https://pynets.readthedocs.io/en/latest/)
+- [Bajada *et al.* - A tutorial and tool for exploring feature similarity gradients with MRI data (Matlab, Python; 2020)](https://doi.org/10.1016/j.neuroimage.2020.117140)
+- [Bahrami *et al.* - A MATLAB toolbox for multivariate analysis of brain networks (2018)](https://doi.org/10.1002/hbm.24363)
+
 
 ### Visualisation
-
+- [Chopra *et al.* - A Practical Guide for Generating Reproducible and Programmatic Neuroimaging Visualizations (2023)](https://doi.org/10.52294/001c.85104)
+  - [Table of code-based brain visualisation tools](https://sidchop.shinyapps.io/braincode_selector/)
+  - [Code templates for R and Python](https://sidchop.shinyapps.io/braincode/)
+- [NeuroMarvl - web-based GUI for brain networks, developed by our lab](https://immersive.erc.monash.edu/neuromarvl/)
+- [BrainNet Viewer - downloadable GUI for brain networks](https://www.nitrc.org/projects/bnv)
+- [R tutorial on static and dynamic network visualisation](https://kateto.net/network-visualization)
+- [Gephi - downloadable and web-based GUIs for network analysis and visualisation](https://gephi.org/)
+- [Cytoscape - downloadable and web-based GUIs for network analysis and visualisation](https://cytoscape.org/)
+- [BioImage Suite - downloadable and web-based GUIs for brain image processing and visualisation of maps and networks](https://bioimagesuiteweb.github.io/bisweb-manual/)
+- [pyCirclize - Circos plots, chord diagrams, radar charts (Python)](https://github.com/moshi4/pyCirclize)
+- [Tutorial for brain connectivity analyses (Python; 2019)](https://github.com/sathayas/JupyterConnectivitySpring2019)
+- [tikz-network - Network visualisation in LaTeX](https://github.com/hackl/tikz-network)
 
