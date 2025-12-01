@@ -29,6 +29,7 @@ coupling](https://doi.org/10.1016/j.tics.2010.09.001)
 - [Buzsaki and Draguhn 2004 - Neuronal Oscillations in Cortical Networks](https://doi.org/10.1126/science.1099745)
 - [Buzsaki *et al.* 2013 - Scaling Brain Size, Keeping Timing:
 Evolutionary Preservation of Brain Rhythms](https://doi.org/10.1016/j.neuron.2013.10.002)
+- [Semedo *et al.* 2020 - Statistical methods for dissecting interactions between brain areas](https://doi.org/10.1016/j.conb.2020.09.009)
 
 # General overviews
 - [Karl Friston 1994 - Functional and Effective Connectivity
@@ -42,8 +43,11 @@ Connectivity Analysis Methods and
 Their Interpretational Pitfalls](https://doi.org/10.3389/fnsys.2015.00175)
 - [Basti *et al.* 2020 - Multi-dimensional connectivity: a conceptual and mathematical review](https://doi.org/10.1016/j.neuroimage.2020.117179)
   - [Accompanying MATLAB toolbox](https://github.com/RikHenson/MultivarCon)
+- [Duff *et al.* 2018 - Disambiguating brain functional connectivity](https://doi.org/10.1016/j.neuroimage.2018.01.053)
 
 # Measuring task-related FC
+
+[Huang *et al.* 2024 - Connectivity analyses for task-based fMRI](https://doi.org/10.1016/j.plrev.2024.04.012)
 
 ### Psychophysiological interactions
 - [Friston *et al.* 1997 - Psychophysiological and Modulatory Interactions in Neuroimaging](https://doi.org/10.1006/nimg.1997.0291)
