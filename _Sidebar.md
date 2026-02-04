@@ -14,6 +14,7 @@
 	- 1.1 [[MASSIVE and HPC clusters]]
 	- 1.2 [[Linux and bash scripting]]
 	- 1.3 [[Linux bash tips and tricks]]
+        - 1.4 [[Using SQUASHFS archives]]
 - 2.0 [[Programming Languages]]
 	- 2.1 [[Python]]
 		- 2.1.1 [[Getting Set Up on MASSIVE]]
