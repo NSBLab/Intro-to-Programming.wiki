@@ -39,8 +39,31 @@ to misinterpretations (2016)](https://doi.org/10.1007/s10654-016-0149-3)
 - [Video series about rethinking stats (2024)](https://www.youtube.com/playlist?list=PLDcUM9US4XdPz-KxHM4XHt7uUVGWWVSus)
 
 # Correlations
+- [Interpreting correlation coefficients](http://janhove.github.io/teaching/2016/11/21/what-correlations-look-like)
+- [How to compare correlations](https://garstats.wordpress.com/2017/03/01/comp2dcorr/)
+- [Effect of sample size on correlations](https://doi.org/10.1016/j.jrp.2013.05.009)
+- [Article about correlation methods in R](https://doi.org/10.21105/joss.02306)
+- [R package for correlations](https://github.com/easystats/correlation)
 
 # GLMs and regression
+- [Interactive demo of basic concepts in regression](andrew.modelgui.org/blog/18)
+- [Course on relationships between common statistical tests (i.e., variants of the GLM)](lindeloev.github.io/tests-as-linear/)
+- Limitations of R^2
+  - http://www.johnmyleswhite.com/notebook/2016/07/23/why-im-not-a-fan-of-r-squared/
+  - http://data.library.virginia.edu/is-r-squared-useless/
+- Problems with standardised regression coefficients
+  - https://doi.org/10.1093/oxfordjournals.aje.a114229
+  - https://www.jstor.org/stable/20065707
+- [Course on linear regression](https://sta210-s22.github.io/website/)
+- [Intro to least squares fitting](https://doi.org/10.13140/RG.2.2.31569.28002/1)
+- [Toolbox for regularised (penalised) GLMs (e.g., lasso, elastic net, etc)](glm-tools.github.io/pyglmnet/)
+- [On different types of regression models](www.datasciencecentral.com/group/resources/forum/topics/10-types-of-regressions-which-one-to-use)
+- [Ensemble methods - bagging and random forests](https://doi.org/10.1038/nmeth.4438)
+- [Hierarchical modelling](mfviz.com/hierarchical-models/)
+- [Lectures on GLMs](https://benediktehinger.de/blog/science/course-materials/)
+- [Tutorial on mixed models](https://mumfordbrainstats.tumblr.com/post/190124038966/the-mixed-models-series-has-begun)
+- [Pitfalls of interpreting coefficients in linear models](https://scikit-learn.org/dev/auto_examples/inspection/plot_linear_model_coefficient_interpretation.html)
+
 
 # Structural equation modelling
 
