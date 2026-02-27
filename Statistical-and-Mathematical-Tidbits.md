@@ -75,8 +75,7 @@ to misinterpretations (2016)](https://doi.org/10.1007/s10654-016-0149-3)
 Structural equation modelling
 ---
 
-Materials of an M-plus course are available on the Lab Shared Drive:
-smb://[ad.monash.edu/](http://ad.monash.edu/)shared/R-MNHS-SPP/NSB-Lab/Workshops/InStats_Mplus_2022
+Materials of an M-plus course are available on the Lab Shared Drive (under Workshops/InStats_Mplus_2022)
 
 M-plus is a popular software for structural equation modelling. The course topics are:
 1. Regression and Path analysis in Mplus
@@ -586,7 +585,6 @@ https://royal-statistical-society.github.io/datavisguide/
 - An overview of different plotting methods
 ![DBiQB8zU0AEAVGC jpg-large](https://github.com/user-attachments/assets/6e1076d9-ee19-4d36-bc24-0494cf59d591)
 
-
 - E-book on data visualization
 https://serialmentor.com/dataviz/
 
@@ -594,8 +592,6 @@ https://serialmentor.com/dataviz/
 http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003833
 
 - Data visualization
-
-![DBiQB8zU0AEAVGC jpg-large](https://github.com/user-attachments/assets/5a107873-ff09-444d-8071-19e8c761dc51)
 
 - Problems with bar graphs:
 https://garstats.wordpress.com/2016/05/27/how-to-fix-erroneous-error-bars-for-percent-correct-data/
