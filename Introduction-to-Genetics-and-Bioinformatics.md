@@ -1,9 +1,9 @@
 **this note is under construction***
 
 General bioinformatics resources
-
-
-
+https://doi.org/10.1093/brain/awz295
+https://doi.org/10.1038/s41588-019-0385-z
+https://doi.org/10.1016/j.biopsych.2020.05.022
 
 A course on methods for imaging genetics
 https://warwick.ac.uk/fac/sci/statistics/staff/academic-research/nichols/presentations/ohbm2014/imggen
@@ -53,3 +53,4 @@ https://pubmed.ncbi.nlm.nih.gov/36725139/
 Heritability
 
 A nice review article:
+https://doi.org/10.1038/s41562-023-01609-6
