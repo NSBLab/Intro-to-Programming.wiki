@@ -530,23 +530,23 @@ https://mvuorre.github.io/post/2017/BEST/
 https://www.youtube.com/watch?v=3OJEae7Qb_o
 
 Intro to Bayesian inference for psychologists
-
+https://doi.org/10.3758/s13423-017-1262-3
 
 Bayes and MCMC for undergrads
-
+https://doi.org/10.1080/00031305.2017.1305289
 
 Bayesian inference for psychologists
-
-
+https://doi.org/10.3758/s13423-017-1343-3
+https://doi.org/10.3758/s13423-017-1323-7
 
 Bayesian substitutes for traditional statistical models
-
+https://doi.org/10.1186/s12888-018-1761-4
 
 Detailed blog on how to run Bayesian stats
 https://www.weirdfishes.blog/blog/a-practical-introduction-to-stan/
 
 Tutorial on Hierarchical Bayesian Inference
-
+https://doi.org/10.1371/journal.pcbi.1007043
 https://payampiray.github.io/manual.html
 
 Learning and teaching Bayes’ rule
@@ -564,7 +564,7 @@ Causal inference
 ---
 
 Textbook on causal inference methods
-
+https://miguelhernan.org/whatifbook
 
 Working through Judea Pearl’s causal graphical models
 https://medium.com/data-for-science/causal-inference-part-iii-graphs-df043300add1
@@ -592,19 +592,20 @@ https://serialmentor.com/dataviz/
 http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003833
 
 - Data visualization
+https://doi.org/10.1201/9781003484080
 
 - Problems with bar graphs:
 https://garstats.wordpress.com/2016/05/27/how-to-fix-erroneous-error-bars-for-percent-correct-data/
 
 - Some general advice
-
+https://doi.org/10.1111/ejn.13400
 
 - Some tips of multivariate analysis and visualisation
-
+https://doi.org/10.1146/annurev-statistics-041715-033420
 
 - Raincloud plots
 https://micahallen.org/2018/03/15/introducing-raincloud-plots/
-
+https://doi.org/10.12688/wellcomeopenres.15191.1
 
 - Pitfalls in visualizations
 http://flowingdata.com/2018/08/08/collection-of-data-visualization-pitfalls/
