@@ -18,7 +18,7 @@
         - 1.4 [[Using SQUASHFS archives]]
 - 2.0 [[Programming Languages]]
 	- 2.1 [[Python]]
-		- 2.1.1 [[Getting Set Up on MASSIVE]]
+		- 2.1.1 [[Getting Set Up]]
 		- 2.1.2 [[Applications of Python in Neuroimaging]]
 	- 2.2 [[MATLAB]]
 	- 2.3 [[R and RStudio]]
