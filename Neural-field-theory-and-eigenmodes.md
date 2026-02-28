@@ -1,7 +1,10 @@
 One way of looking at the brain is to treat it as a continuous physical object, rather than a collection of discrete, functionally specialized areas. This approach is formally captured by neural field theory (NFT), which models brain activity as continuous spatial fields, rather than signals exchanging between discrete locations in the brain. A natural consequence of this view is that the eigenmodes of the geometry of the brain represent fundamental resonant modes, and that any spatial pattern in the brain (e.g., of activation, gene expression, etc), can be explained using a weighted sum of these modes. This note outlines some key materials for learning more about this area.
 
+Where should I start? 
+This [paper](https://pubmed.ncbi.nlm.nih.gov/27157788/) sets the rationale for why eigenmodes of cortical geometry are informative of function, and this [paper](https://www.sciencedirect.com/science/article/abs/pii/S0010448505001867) outlines a practical way of extracting the eigenmodes from imaging data.
+
 What are eigenmodes?
-There are a lot of resources in the maths page of this wiki for learning about what eigenmodes are and how they are derived, as well as the calculus involved in NFT.
+There are a lot of resources in the maths page of this wiki for learning about what eigenmodes are and how they are derived, as well as the calculus involved in NFT and associated models.
 
 Here is a nice introduction to how eigenvectors and eigenvalues are useful for neuroscience: https://osf.io/evqhy/
 
