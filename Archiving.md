@@ -13,6 +13,8 @@ Advantages/Disadvantages:
 - 7zip supports symbolic links, but doesnt like broken symbolic links, tar will handle them
 - Listing a 7zip file contents in instant, tar files must be decompressed
 
+# IMPORTANT use $HOME/kg98/Shared/7zz-zstd/7zz for 7z archives
+
 Bitstream compressors:
 - lzma2: slow compression, best compression for random data (images, track files), medium decompression that can be multithreaded
 - bzip2: slow compression, best compression most of the time for text files, slow decompression, single threaded only
