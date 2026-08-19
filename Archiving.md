@@ -75,7 +75,7 @@ These programs compress/decompress single files or bitstreams. Consider I have a
 | lzop     | Very fast, poor compression | `lzop -Uf foo.txt` | `lzop -dUf foo.txt.lzo` | .lzo |
 | zstd     | Fast, better than gzip | `zstd --rm -f foo.txt` | `zstd -d --rm -f foo.txt.zst` | .zst |
 | lz4      | Ultra fast, poor compression | `lz4 -Uf foo.txt` | `lz4 -dUf foo.txt.lz4` | .lz4 |
-| lz5      | Ultra fast, poor compression | `lz5 -Uf foo.txt` | `lz4 -dUf foo.txt.lz5` | .lz5 |
+| lz5      | Ultra fast, poor compression | `lz5 -Uf foo.txt` | `lz5 -dUf foo.txt.lz5` | .lz5 |
 | brotli   | Slow compression, fast decompression, great for text files | `brotli -Uf foo.txt` | `brotli -dUf foo.txt.br` | .br |
 | xz       | Slow but generally superior compression, multithreadable | `xz -f foo.txt` | `xz -df foo.txt.xz` | .xz |
 
