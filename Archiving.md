@@ -70,14 +70,14 @@ These programs compress/decompress single files or bitstreams. Consider I have a
 
 | Program  | Description | Compress | Decompress | Extension |
 | -------- | ----------- | -------- | ---------- | --------- |
-| gzip     | Decent, ubiquitous but superseded | gzip -f foo.txt | gzip -d foo.txt.gz | .gz |
-| bzip2    | Great for text files | bzip2 -f foo.txt | bzip2 -df foo.txt.bz2 | .bz2 |
-| lzop     | Very fast, poor compression | lzop -Uf foo.txt | lzop -dUf foo.txt.lzo | .lzo |
-| zstd     | Fast, better than gzip | zstd --rm -f foo.txt | zstd -d --rm -f foo.txt.zst | .zst |
-| lz4      | Ultra fast, poor compression | lz4 -Uf foo.txt | lz4 -dUf foo.txt.lz4 | .lz4 |
-| lz5      | Ultra fast, poor compression | lz5 -Uf foo.txt | lz4 -dUf foo.txt.lz5 | .lz5 |
-| brotli   | Slow compression, fast decompression, great for text files | brotli -Uf foo.txt | brotli -dUf foo.txt.br | .br |
-| xz       | Slow but generally superior compression, multithreadable | xz -f foo.txt | xz -df foo.txt.xz | .xz |
+| gzip     | Decent, ubiquitous but superseded | `gzip -f foo.txt` | `gzip -d foo.txt.gz` | .gz |
+| bzip2    | Great for text files | `bzip2 -f foo.txt` | `bzip2 -df foo.txt.bz2` | .bz2 |
+| lzop     | Very fast, poor compression | `lzop -Uf foo.txt` | `lzop -dUf foo.txt.lzo` | .lzo |
+| zstd     | Fast, better than gzip | `zstd --rm -f foo.txt` | `zstd -d --rm -f foo.txt.zst` | .zst |
+| lz4      | Ultra fast, poor compression | `lz4 -Uf foo.txt` | `lz4 -dUf foo.txt.lz4` | .lz4 |
+| lz5      | Ultra fast, poor compression | `lz5 -Uf foo.txt` | `lz4 -dUf foo.txt.lz5` | .lz5 |
+| brotli   | Slow compression, fast decompression, great for text files | `brotli -Uf foo.txt` | `brotli -dUf foo.txt.br` | .br |
+| xz       | Slow but generally superior compression, multithreadable | `xz -f foo.txt` | `xz -df foo.txt.xz` | .xz |
 
 ## Archivers
 
@@ -85,9 +85,9 @@ Archives are files that contain files, here is a cheat sheet. Let's say I'm comp
 
 | Program  | Description | Create | Extract | Extension |
 | -------- | ----------- | -------- | ---------- | --------- |
-| tar      | UNIX archiver, preserves permissions | tar cf foo.tar foo | tar xf foo.tar | .tar |
-| squashfs | Like tar but compresses, archives mountable | squashfs foo foo.squashfs -no-xattrs | unsquashfs -d foo foo.squashfs | .squashfs |
-| 7z       | Format of 7zip, very good | 7zz a -t7z foo.7z foo | 7zz x foo.7z | .7z |
-| zip      | Old pkzip format | 7zz a -tzip foo.zip foo | 7zz x foo.zip | .zip |
+| tar      | UNIX archiver, preserves permissions | `tar cf foo.tar foo` | `tar xf foo.tar` | .tar |
+| squashfs | Like tar but compresses, archives mountable | `squashfs foo foo.squashfs -no-xattrs` | `unsquashfs -d foo foo.squashfs` | .squashfs |
+| 7z       | Format of 7zip, very good | `7zz a -t7z foo.7z foo` | `7zz x foo.7z` | .7z |
+| zip      | Old pkzip format | `7zz a -tzip foo.zip foo` | `7zz x foo.zip` | .zip |
 
 
