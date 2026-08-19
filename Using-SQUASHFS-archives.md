@@ -15,7 +15,7 @@ mksquashfs [files/folders] <output>.squashfs [options]
 We will deal with the case of making an archive of a single directory and all its contents. Let the directory be called ****foo****. We will make an archive called ****foo.squashfs**** which will contain its contents.
 
 ```
-mksquash foo foo.squashfs -no-xattrs
+mksquashfs foo foo.squashfs -no-xattrs
 ```
 
 The -no-xattrs disables storing extended attributes which is needed to avoid a lot of warnings. The default options will use gzip as the compressor, which we dont want, so for different types of data I recommend:
