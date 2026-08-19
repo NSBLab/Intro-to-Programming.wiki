@@ -52,8 +52,6 @@ Software on MASSIVE is downloaded and stored as modules that can be loaded and u
 
 If you haven't loaded the appropriate module first, you will be unable to use that software and your commands will fail
 
-See here for a [list of installed MASSIVE modules](https://docs.massive.org.au/M3/software/m3availablemodules.html)
-
 #### Here are some useful commands for handling modules on MASSIVE:
 
 To load your chosen module
