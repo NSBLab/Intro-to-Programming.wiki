@@ -23,19 +23,19 @@ The -no-xattrs disables storing extended attributes which is needed to avoid a l
 ## Moderate to highly compressible data ## 
 
 ```
-mksquash foo foo.squashfs -no-xattrs -Xcomp zstd -Xcompression-level 19 -processors `nproc`
+mksquashfs foo foo.squashfs -no-xattrs -Xcomp zstd -Xcompression-level 19 -processors `nproc`
 ```
 
 or 
 
 ```
-mksquash foo foo.squashfs -no-xattrs -Xcomp xz -processors `nproc`
+mksquashfs foo foo.squashfs -no-xattrs -Xcomp xz -processors `nproc`
 ```
 
 ## Already compressed data ## 
 
 ```
-mksquash foo foo.squashfs -no-xattrs -Xcomp zstd -Xcompression-level 1 -processors `nproc`
+mksquashfs foo foo.squashfs -no-xattrs -Xcomp zstd -Xcompression-level 1 -processors `nproc`
 ```
 
 Fastest compression options, no point trying hard to get further compression.
