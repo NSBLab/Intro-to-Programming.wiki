@@ -132,7 +132,7 @@ Linear algebra, multivariate stats, and other
 
 Textbooks
 
-A linear algebra book with fully interactive figures
+A linear algebra textbook with fully interactive figures
 https://immersivemath.com/ila/index.html
 
 An interactive algebra textbook
